@@ -1,8 +1,8 @@
 # 期末汇报讲稿（英文，每人约 3 分钟）
 
-更新 2026-11-30 深夜。对应 `slides/Group5_Final_Presentation.pptx`（13 页正文 + 7 页附录）。每页备注开头 "SCRIPT:" 是同一段讲稿，后面是事实和数据来源。
+更新 2026-11-30 深夜。对应 `slides/Group5_Final_Presentation.pptx`（NU Slashes 模板，13 页正文 + 7 页附录）。每页备注开头 "SCRIPT:" 是同一段讲稿，后面是事实和数据来源。
 
-**分工**（按每人原本负责的部分；页数 3/3/3/2/2，按字数每人 2.8–3.3 分钟）。要换人直接改，交接句里的名字一起改。
+**顺序**：Shuyi → Xinhui → Yanqi → Yixuan → Yiling。页数 3/3/3/2/2，按字数每人 2.8–3.2 分钟。
 
 **时间**：18 分钟五人平分，每人 3.6 分钟。讲稿按每分钟约 130 个英文词写，留 30 秒余量。排练计时，超过 3 分 20 秒就删句子，不要加快语速。18:00 老师叫停，说完当前句子进问答。
 
@@ -10,16 +10,16 @@
 
 | 讲 | 页 | 词数 | 估时 @130 wpm |
 |---|---|---|---|
-| A · Yiling | 1–3 | 382 | 2.9 分钟 |
+| A · Shuyi | 1–3 | 382 | 2.9 分钟 |
 | B · Xinhui | 4–6 | 362 | 2.8 分钟 |
-| C · Shuyi | 7–9 | 410 | 3.2 分钟 |
+| C · Yanqi | 7–9 | 405 | 3.1 分钟 |
 | D · Yixuan | 10–11 | 418 | 3.2 分钟 |
-| E · Yanqi | 12–13 + Q&A | 418 | 3.2 分钟 |
-| 合计 | | 1990 | 15.3 分钟（留 2.7 分钟余量） |
+| E · Yiling | 12–13 + Q&A | 418 | 3.2 分钟 |
+| 合计 | | 1985 | 15.3 分钟（留 2.7 分钟余量） |
 
 ---
 
-## Speaker A · Yiling（第 1–3 页）
+## Speaker A · Shuyi（第 1–3 页）
 
 ### 第 1 封面 + 团队（103 词）
 
@@ -53,13 +53,13 @@ The model sees three nested sets of inputs. First the case: the charge, the crim
 
 A first look at the training years. Felony charge, no prior violent felony: bail or remand in thirty-three percent of cases. With a prior violent felony: fifty-one. Misdemeanors: two and five percent. Charge and record alone move the rate from two percent to over fifty. These are the strongest signals in the data.
 
-Now the judges. Each bar is one anonymous judge with at least a hundred cases. On felonies, judges range from twenty-nine to forty-seven percent; on misdemeanors, from one to five. Same severity, a twenty-point spread. Is that the cases, or the judge? That is what the model is for. Shuyi will show how we built it.
+Now the judges. Each bar is one anonymous judge with at least a hundred cases. On felonies, judges range from twenty-nine to forty-seven percent; on misdemeanors, from one to five. Same severity, a twenty-point spread. Is that the cases, or the judge? That is what the model is for. Yanqi will show how we built it.
 
-## Speaker C · Shuyi（第 7–9 页）
+## Speaker C · Yanqi（第 7–9 页）
 
-### 第 7 ML pipeline（131 词）
+### 第 7 ML pipeline（126 词）
 
-Thank you. Our pipeline, left to right: data, three nested feature sets, tune, choose, test once, audit. We tuned five models plus a rule baseline that uses only the charge class and the violent-felony flag, with grid search and five-fold cross-validation on the training years. We chose the model on 2023, froze everything, refit on 2021 to 2023, and scored 2024 exactly once. The metric is ROC-AUC, because only thirteen percent of cases are positive: a model that always says release is eighty-seven percent accurate and useless.
+Thank you. Our pipeline, left to right: data, three nested feature sets, tune, choose, test once, audit. We tuned five models plus a rule baseline that uses only the charge class and the violent-felony flag, with grid search and five-fold cross-validation on the training years. We chose the model on 2023, froze everything, and scored 2024 exactly once. The metric is ROC-AUC: only thirteen percent of cases are positive, so a model that always says release is eighty-seven percent accurate and useless.
 
 Three guards against leakage: preprocessing is refit inside every fold; judge codes come from the fitting years only, later judges are coded as unseen; and 2024 was scored once from a frozen specification. Every score in this deck says which year it comes from.
 
@@ -87,9 +87,9 @@ Now keep the file and change the courtroom, with the full model. Queens, with a 
 
 Race is not an input to the model, but we audit the errors by race, following the disparity analysis from class: define the groups, compute each group's rates, compare, find the source, consider an adjustment. This is the 2024 test at one common threshold. The flag rate is how often the model says bail: fourteen percent for Black defendants, ten for White. The false alarm rate, released by the judge but flagged by the model, is six percent for Black defendants and four point two for White. The miss rate goes the other way: forty-three percent of White bail cases missed, versus thirty-three of Black. Precision is equal. So: more false alarms for Black defendants, more misses for White.
 
-Where does the gap come from? From the flag rate, the true positive rate and the false positive rate we can recover the judges' own bail rates in 2024, without reading the label. For Black defendants it is 13.2 percent, for White 10.7: a ratio of 1.24. But the model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. Yanqi will show what can be done about it.
+Where does the gap come from? From the flag rate, the true positive rate and the false positive rate we can recover the judges' own bail rates in 2024, without reading the label. For Black defendants it is 13.2 percent, for White 10.7: a ratio of 1.24. But the model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. Yiling will show what can be done about it.
 
-## Speaker E · Yanqi（第 12–13 + Q&A 页）
+## Speaker E · Yiling（第 12–13 + Q&A 页）
 
 ### 第 12 分组阈值（131 词）
 
@@ -107,10 +107,10 @@ Thank you. We are happy to take questions. The code, the frozen specification an
 
 ## 交接句（已在各段最后一句里）
 
-- A → B：“Xinhui will take you through the literature and the data.”
-- B → C：“Shuyi will show how we built it.”
-- C → D：“Yixuan will bring us back to Mr. Gru.”
-- D → E：“Yanqi will show what can be done about it.”
+- Shuyi → Xinhui：“Xinhui will take you through the literature and the data.”
+- Xinhui → Yanqi：“Yanqi will show how we built it.”
+- Yanqi → Yixuan：“Yixuan will bring us back to Mr. Gru.”
+- Yixuan → Yiling：“Yiling will show what can be done about it.”
 
 ## 口头注意
 
