@@ -137,7 +137,7 @@ Fixed or rejected: the AI cast the hexadecimal case ID to an integer (kept as te
 // 2  Policy problem (1): one arrest, one decision
 // =====================================================================
 {
-  const s = titled("Policy problem", "After an arrest, one judge makes a decision that changes the case");
+  const s = titled("Policy problem", "After an arrest, one judge decides within 24 hours");
   bubble(s, "Maya, public defender", "I represent Mr. Gru tomorrow. Will the judge set bail?", 1.3, ORANGE, PEACH, true, 0.4, 9.2, 16);
   s.addText(runs("**Mr. Gru** (a composite case): Queens · 30 · weapon possession, violent felony · no record"), { x: 0.4, y: 1.9, w: 9.2, h: 0.4, fontSize: 18, color: INK, margin: 0, valign: "middle", isTextBox: true, objectName: "gru line" });
   const steps = [
@@ -165,7 +165,7 @@ Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumpti
 // 3  Policy problem (2): who is affected, what decision we inform
 // =====================================================================
 {
-  const s = titled("Policy problem", "The users are outside the decision: the defense before, oversight after");
+  const s = titled("Policy problem", "The users are outside the decision");
   s.addShape(pres.ShapeType.roundRect, { x: 0.4, y: 1.35, w: 4.45, h: 1.9, fill: { color: PEACH }, line: { color: ORANGE, width: 1 }, rectRadius: 0.08, objectName: "before box" });
   s.addText("Before: the defense", { x: 0.6, y: 1.45, w: 4.0, h: 0.4, fontSize: 18, bold: true, color: ORANGE, margin: 0, isTextBox: true, objectName: "before h" });
   keys(s, ["What does this court **usually do** with a case like this?", "What to **prepare tonight**"], 0.6, 1.9, 4.1, 1.3, 18);
@@ -181,7 +181,7 @@ Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumpti
 // 4  Literature
 // =====================================================================
 {
-  const s = titled("Literature", "Prior work asks what detention does; we ask how the decision is made");
+  const s = titled("Literature", "Prior work: what detention does. Ours: how it is decided");
   table(s, [
     ["Source", "Finding", "Our use"],
     ["Leslie & Pope (2017)\nJ. Law & Econ. 60(3)", "NYC, ~1 million cases: detention raises felony conviction by 13 points", "Why the decision matters"],
@@ -198,7 +198,7 @@ Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumpti
 // =====================================================================
 section("Data");
 {
-  const s = titled("Data", "449,474 arraignments, 2021–2024: one row is one person at one arraignment");
+  const s = titled("Data", "449,474 arraignments, one row per person per hearing");
   keys(s, ["NY court system’s public **Pretrial Release Data**, NYC", "**2021–22** train · **2023** choose · **2024** test once", "Target: judge **set bail or remanded** (12.8%)"], 0.4, 1.35, 4.6, 2.2, 18);
   h3(s, "Inputs, three nested sets", 5.3, 1.35, 4.3);
   const boxes = [["CASE", "charge · record · pending cases · probation/parole status · arrest type · age", LILAC, 0.9], ["+ BOROUGH", "", "D9CDEB", 0.45], ["+ JUDGE", "anonymous code", PALE, 0.45]];
@@ -218,7 +218,7 @@ section("Data");
 // 6  EDA: one table, one figure
 // =====================================================================
 {
-  const s = titled("Exploratory analysis", "The charge sets the level; judges with the same cases still differ by 20 points");
+  const s = titled("Exploratory analysis", "The charge sets the level; judges still differ");
   table(s, [
     ["2021–22", "No prior VFO", "Prior VFO"],
     ["Felony", "33%", "51%"],
@@ -262,7 +262,7 @@ section("Method");
 // =====================================================================
 section("Results");
 {
-  const s = titled("Models and results", "Every model beats the rule; XGBoost is best and holds up on the 2024 test");
+  const s = titled("Models and results", "Every model beats the rule; XGBoost is best");
   table(s, [
     ["Model (full feature set)", "Training folds\n5-fold CV AUC", "2023 validation\nAUC", "2024 test\nAUC"],
     ["Rule: charge class × violent flag", "—", "0.846", "—"],
@@ -287,7 +287,7 @@ section("Results");
 // 9  Models and results (2): interpret the best model
 // =====================================================================
 {
-  const s = titled("Models and results", "The model learned the law’s eligibility line first, then the record, then the judge");
+  const s = titled("Models and results", "The model learned the law first, then the record");
   table(s, [
     ["2024 test", "Detained", "AUC, case", "AUC, full"],
     ["All cases", "12%", "0.930", "0.937"],
@@ -309,7 +309,7 @@ section("Results");
 // 10  Models and results (3): Mr. Gru
 // =====================================================================
 {
-  const s = titled("Models and results", "For Mr. Gru the case says 58%; a prior adds 12 points, the judge can add 50");
+  const s = titled("Models and results", "Mr. Gru: the case says 58%; the judge can add 50");
   s.addChart(pres.ChartType.bar, [{ name: "P(bail or remand)", labels: ["Mr. Gru as filed", "+ one prior misdemeanor", "+ one pending case", "+ both", "Appearance ticket instead", "Age 45 instead of 30"], values: [0.585, 0.709, 0.783, 0.841, 0.116, 0.528] }], {
     x: 0.4, y: 1.3, w: 5.0, h: 3.2, barDir: "bar", chartColors: [ORANGE, PALE, PALE, PALE, PALE, PALE], invertedColors: [ORANGE], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFormatCode: "0%",
     showTitle: true, title: "Change the file (case-only model)", titleFontSize: 11, titleColor: PURPLE, titleFontFace: "+mn-lt",
@@ -335,7 +335,7 @@ section("Results");
 // =====================================================================
 section("Responsible AI");
 {
-  const s = titled("Responsible AI", "Same threshold: more false alarms for Black defendants, more misses for White");
+  const s = titled("Responsible AI", "Same threshold, different errors by race");
   s.addChart(pres.ChartType.bar, [
     { name: "Black (n = 76,927)", labels: ["Flag rate", "TPR (recall)", "FPR", "Precision"], values: [0.141, 0.671, 0.060, 0.629] },
     { name: "White (n = 49,318)", labels: ["Flag rate", "TPR (recall)", "FPR", "Precision"], values: [0.098, 0.568, 0.042, 0.620] },
@@ -353,7 +353,7 @@ section("Responsible AI");
 // 12  Responsible AI (2): adjustment
 // =====================================================================
 {
-  const s = titled("Responsible AI", "A group threshold can equalise the errors — at a cost we show, not hide");
+  const s = titled("Responsible AI", "A group threshold equalises errors — at a cost");
   table(s, [
     ["2024 test", "Black, threshold 0.351", "Black, threshold 0.488", "White, threshold 0.351"],
     ["Flag rate", "14.1%", "10.7%", "9.8%"],
@@ -371,7 +371,7 @@ section("Responsible AI");
 // =====================================================================
 section("Conclusion");
 {
-  const s = titled("Conclusion", "Bail decisions mostly follow the case; the rest is where the defense and the court should look");
+  const s = titled("Conclusion", "Bail follows the case; the rest is where to look");
   bubble(s, "Maya, public defender", "Bail is likely (~60%). I line up the bail fund tonight.", 1.3, ORANGE, PEACH, true, 0.4, 9.2, 18);
   bubble(s, "Court research office", "Queens +4, Bronx −2; half of judges differ. Our review list.", 1.85, PURPLE, TINT, true, 0.4, 9.2, 18);
   keys(s, ["Case alone: **AUC 0.93**, unseen year", "Borough and judge: **small**, larger with discretion", "**One in three** not in the file → **not a decision tool**", "Errors **unequal by race**, as the decisions were"], 0.4, 2.5, 5.5, 2.7, 18);
