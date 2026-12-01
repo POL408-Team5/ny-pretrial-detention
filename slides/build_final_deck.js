@@ -13,21 +13,10 @@ pres.author = "Group 5"; pres.title = "Predicting Bail and Remand Decisions at N
 const C = pres.SchemeColor;
 
 pres.defineSlideMaster({ title: "TITLE", background: { color: "FFFFFF" } });
+// Chrome (purple band, wordmark, slashes) comes from the Northwestern "Slashes" template (template/), swapped in by apply_nu_template.py after the build.
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" }, margin: [0.4, 0.4, 0.5, 0.4],
-  objects: [
-    { rect: { x: 0, y: 0, w: 10, h: 0.4, fill: { color: PURPLE } } },
-    { rect: { x: 0, y: 0.4, w: 10, h: 0.035, fill: { color: ORANGE } } },
-    { rect: { x: 0.4, y: 0.08, w: 0.06, h: 0.24, fill: { color: ORANGE } } },
-    { placeholder: { options: { name: "title", type: "title", x: 0.4, y: 0.55, w: 9.2, h: 0.6, fontSize: 24, bold: true, color: C.text2, margin: 0, valign: "middle", align: "left" }, text: "" } },
-    { text: { text: "SE_POL 408 · Group 5", options: { x: 0.4, y: 5.28, w: 5, h: 0.25, fontSize: 9, color: GREY, margin: 0 } } },
-  ],
-  slideNumber: { x: 9.2, y: 5.26, w: 0.5, h: 0.28, fontSize: 10, color: GREY } });
-pres.defineSlideMaster({ title: "SECTION", background: { color: "FFFFFF" }, objects: [
-  { rect: { x: 0, y: 0, w: 10, h: 1.0, fill: { color: PURPLE } } },
-  { rect: { x: 0, y: 4.6, w: 10, h: 1.025, fill: { color: PURPLE } } },
-  { rect: { x: 0, y: 1.0, w: 10, h: 0.04, fill: { color: ORANGE } } },
-  { rect: { x: 0, y: 4.56, w: 10, h: 0.04, fill: { color: ORANGE } } },
-] });
+  slideNumber: { x: 9.45, y: 5.17, w: 0.45, h: 0.3, fontSize: 10, color: PURPLE, align: "right" } });
+pres.defineSlideMaster({ title: "SECTION", background: { color: "FFFFFF" } });
 
 // ---------- helpers ----------
 const SCRIPTS = require("./scripts.js");
@@ -37,8 +26,8 @@ let SECTION = "";
 function section(name) { pres.addSection({ title: name }); SECTION = name; }
 function titled(label, title) {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: SECTION || label });
-  s.addText(label, { x: 0.55, y: 0.06, w: 9, h: 0.28, fontSize: 10.5, color: "FFFFFF", charSpacing: 3, margin: 0, valign: "middle", isTextBox: true, objectName: "section strip" });
-  s.addText(title, { placeholder: "title" });
+  s.addText(label.toUpperCase(), { x: 0.5, y: 0.12, w: 9, h: 0.22, fontSize: 9.5, color: "7A5AA6", charSpacing: 2, margin: 0, valign: "middle", isTextBox: true, objectName: "section label" });
+  s.addText(title, { x: 0.5, y: 0.34, w: 9.0, h: 0.7, fontSize: 24, bold: true, color: PURPLE, margin: 0, valign: "middle", align: "left", isTextBox: true, objectName: "title" });
   s.__title = title;
   return s;
 }
@@ -109,10 +98,9 @@ const chartText = { dataLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
 section("Introduction");
 {
   const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Introduction" });
-  s.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 10, h: 1.3, fill: { color: PURPLE }, line: { color: PURPLE }, objectName: "band top" });
-  s.addShape(pres.ShapeType.rect, { x: 0, y: 1.3, w: 10, h: 0.05, fill: { color: ORANGE }, line: { color: ORANGE }, objectName: "band line" });
-  s.addText("Northwestern University · SE_POL 408 · Fall 2026 · Group 5", { x: 0.6, y: 0.45, w: 8.8, h: 0.4, fontSize: 13, color: "E6DDF2", charSpacing: 2, margin: 0, isTextBox: true, objectName: "course" });
-  s.addText("Predicting Bail and Remand Decisions at NYC Arraignments", { x: 0.6, y: 1.45, w: 8.8, h: 0.8, fontSize: 26, bold: true, color: PURPLE, margin: 0, valign: "middle", isTextBox: true, objectName: "title" });
+  // cover art (template image4.jpg) is inserted behind these boxes by scripts/apply_nu_template.py
+  s.addText("SE_POL 408 · Fall 2026 · Group 5", { x: 1.4, y: 0.35, w: 7.0, h: 0.3, fontSize: 12, color: "7A5AA6", charSpacing: 2, margin: 0, isTextBox: true, objectName: "course" });
+  s.addText("Predicting Bail and Remand Decisions at NYC Arraignments", { x: 1.4, y: 0.65, w: 7.0, h: 1.0, fontSize: 26, bold: true, color: PURPLE, margin: 0, valign: "middle", isTextBox: true, objectName: "title" });
   table(s, [
     ["Member", "Role", "Presents"],
     ["Yiling Long", "Data pipeline, sample rules, final test, repository", "Slides 1–3"],
@@ -120,9 +108,9 @@ section("Introduction");
     ["Shuyi Niu", "Baseline models, evaluation, model comparison", "Slides 7–9"],
     ["Yixuan Wen", "Court and judge analysis, fairness audit", "Slides 10–11"],
     ["Yanqi Wu", "Ensemble models, importance, deck", "Slides 12–13, Q&A"],
-  ], 0.6, 2.4, 8.8, [1.7, 5.2, 1.9], { fs: 14, rowH: 0.34, name: "team" });
-  takeaway(s, "One repo · one branch each · every PR reviewed · full re-run each milestone", 4.6, 0.6, 8.8, 0.5, 18);
-  s.addText("Instructor: Dr. Ruhan Circi · December 2026 · github.com/POL408-Team5/ny-pretrial-detention", { x: 0.6, y: 5.2, w: 8.8, h: 0.3, fontSize: 10, color: GREY, margin: 0, isTextBox: true, objectName: "meta" });
+  ], 1.4, 1.85, 7.1, [1.5, 4.0, 1.6], { fs: 13, rowH: 0.3, name: "team" });
+  takeaway(s, "One repo · one branch each · every PR reviewed · full re-run each milestone", 3.85, 1.4, 7.1, 0.45, 15);
+  s.addText("Instructor: Dr. Ruhan Circi · December 2026 · github.com/POL408-Team5/ny-pretrial-detention", { x: 2.9, y: 4.32, w: 5.6, h: 0.3, fontSize: 10, color: GREY, margin: 0, isTextBox: true, objectName: "meta" });
   s.addNotes(notesWith(["__title__", "Five people, one repository"], `[Speaker A — ~1 min] Title, team, how we worked. AI tools for code and checking; every number from our own code.
 
 AI Use Statement (Group 5)
@@ -146,16 +134,16 @@ Fixed or rejected: the AI cast the hexadecimal case ID to an integer (kept as te
     ["3  The rule", "Bail only for **“qualifying offenses”**"],
     ["4  The stakes", "Detention: **+13 pts** conviction"],
   ];
-  const x0 = 0.4, gap = 0.14, w = (9.2 - 3 * gap) / 4, y0 = 2.45;
+  const x0 = 0.4, gap = 0.14, w = (9.2 - 3 * gap) / 4, y0 = 2.35;
   steps.forEach(([t, body], i) => {
     const x = x0 + i * (w + gap), hot = i === 1;
-    s.addShape(pres.ShapeType.roundRect, { x, y: y0, w, h: 1.75, fill: { color: hot ? LILAC : "FFFFFF" }, line: { color: hot ? PURPLE : LIGHTGREY, width: hot ? 1.5 : 0.75 }, rectRadius: 0.06, objectName: "step box " + (i + 1) });
+    s.addShape(pres.ShapeType.roundRect, { x, y: y0, w, h: 1.6, fill: { color: hot ? LILAC : "FFFFFF" }, line: { color: hot ? PURPLE : LIGHTGREY, width: hot ? 1.5 : 0.75 }, rectRadius: 0.06, objectName: "step box " + (i + 1) });
     s.addText(t, { x: x + 0.12, y: y0 + 0.1, w: w - 0.24, h: 0.35, fontSize: 18, bold: true, color: PURPLE, margin: 0, isTextBox: true, objectName: "step title " + (i + 1) });
     s.addText(runs(body), { x: x + 0.12, y: y0 + 0.5, w: w - 0.24, h: 1.2, fontSize: 18, color: INK, valign: "top", margin: 0, isTextBox: true, objectName: "step body " + (i + 1) });
     if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + w - 0.02, y: y0 + 0.75, w: gap + 0.04, h: 0.28, fill: { color: PALE }, line: { color: PALE }, objectName: "arrow " + (i + 1) });
   });
-  takeaway(s, "We predict **step 2**: bail or remand, yes or no.", 4.35, 0.4, 9.2, 0.5, 18);
-  note(s, "CPL § 140.20(1); People ex rel. Maxian v. Brown, 77 N.Y.2d 422 (1991); CPL § 500.10(5); CPL § 510.10 (as amended 2020–23); Leslie & Pope (2017).", 0.4, 4.95, 9.2, 0.35, 9.5);
+  takeaway(s, "We predict **step 2**: bail or remand, yes or no.", 4.05, 0.4, 9.2, 0.5, 18);
+  note(s, "CPL § 140.20(1); People ex rel. Maxian v. Brown, 77 N.Y.2d 422 (1991); CPL § 500.10(5); CPL § 510.10 (as amended 2020–23); Leslie & Pope (2017).", 0.4, 4.62, 9.2, 0.3, 9.5);
   s.addNotes(notesWith(["Meet Mr. Gru", "After an arrest: 24 hours, one judge, four options"], `[Speaker A — ~1.5 min] Composite profile built from common values in the data; we never show a single real docket. 1,745 matching 2024 cases, 49% bail or remand (reports/a108_case_scenario_variants.csv).
 The 1,745 matching cases and their 49% were computed after the one-time 2024 test run, as a descriptive check only; nothing in 2024 was looked at before the test.
 Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumptively unnecessary; CPL 500.10(5) securing order = sheriff / bail / ROR / non-monetary conditions; CPL 510.10 qualifying offenses, standard = return to court; Leslie & Pope (2017) ~1 M NYC cases, +13 pts felony conviction, 40% of the Black–White prison gap. Checked against official text (docs/背景与文献核实.md, L17–L19, R5).`));
@@ -188,8 +176,8 @@ Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumpti
     ["Kleinberg et al. (2018)\nQJE 133(1)", "NYC 2008–13: predicted failure to appear and judges’ release decisions", "Closest prior work, pre-reform"],
     ["Arnold, Dobbie & Yang (2018)\nQJE 133(4)", "Miami and Philadelphia, random judge assignment: bias against Black defendants", "Why we audit errors by race"],
   ], 0.4, 1.35, 9.2, [2.6, 4.2, 2.4], { fs: 14, rowH: 0.65, name: "lit" });
-  takeaway(s, "Pre-2019 data, **what detention does** → post-reform data, **how the decision is made**", 4.1, 0.4, 9.2, 0.7, 18);
-  note(s, "Also Dobbie, Goldin & Yang (2018), AER 108(2). All sources checked against the publisher’s page or the statute text (docs/背景与文献核实.md).", 0.4, 4.9, 9.2, 0.35, 9.5);
+  takeaway(s, "Pre-2019 data, **what detention does** → post-reform data, **how the decision is made**", 3.95, 0.4, 9.2, 0.65, 18);
+  note(s, "Also Dobbie, Goldin & Yang (2018), AER 108(2). All sources checked against the publisher’s page or the statute text (docs/背景与文献核实.md).", 0.4, 4.68, 9.2, 0.25, 9.5);
   s.addNotes(notesWith(["What is already known"], `[Speaker B — ~1 min] Kleinberg: they predict flight risk and note outcomes are only observed for released people — our reason for predicting the judge's decision rather than re-offending. Arnold: we audit, we don't identify causes. Dobbie, Goldin & Yang (AER 2018): conviction + lower employment — if asked.`));
 }
 
@@ -208,9 +196,9 @@ section("Data");
     s.addShape(pres.ShapeType.roundRect, { x: 5.3, y, w: 4.3, h: hh, fill: { color: c }, line: { color: c }, rectRadius: 0.06, objectName: "set " + t });
     s.addText([{ text: t + "  ", options: { bold: true, color: PURPLE } }, { text: b, options: { color: INK } }], { x: 5.45, y, w: 4.1, h: hh, fontSize: 18, valign: "middle", margin: 0, isTextBox: true, objectName: "set text " + t });
   });
-  s.addShape(pres.ShapeType.roundRect, { x: 0.4, y: 3.8, w: 9.2, h: 0.75, fill: { color: "FFFFFF" }, line: { color: ORANGE, width: 1 }, rectRadius: 0.06, objectName: "never box" });
-  s.addText([{ text: "Never an input: ", options: { bold: true, color: ORANGE } }, { text: "race, ethnicity, gender (audit only); anything decided at or after arraignment", options: { color: INK } }], { x: 0.55, y: 3.8, w: 8.9, h: 0.75, fontSize: 18, valign: "middle", margin: 0, isTextBox: true, objectName: "never text" });
-  note(s, "Missing: 0.9% no criminal-history match (kept, flagged); 1.1% race unknown. Privacy: judges anonymised, judges < 100 cases grouped, no cell < 100 reported. Sample flow in A4.", 0.4, 4.7, 9.2, 0.5, 10);
+  s.addShape(pres.ShapeType.roundRect, { x: 0.4, y: 3.72, w: 9.2, h: 0.7, fill: { color: "FFFFFF" }, line: { color: ORANGE, width: 1 }, rectRadius: 0.06, objectName: "never box" });
+  s.addText([{ text: "Never an input: ", options: { bold: true, color: ORANGE } }, { text: "race, ethnicity, gender (audit only); anything decided at or after arraignment", options: { color: INK } }], { x: 0.55, y: 3.72, w: 8.9, h: 0.7, fontSize: 18, valign: "middle", margin: 0, isTextBox: true, objectName: "never text" });
+  note(s, "Missing: 0.9% no criminal-history match (kept, flagged); 1.1% race unknown. Privacy: judges anonymised, judges < 100 cases grouped, no cell < 100 reported. Sample flow in A4.", 0.4, 4.5, 9.2, 0.4, 9.5);
   s.addNotes(notesWith(["Data: 449,474 arraignments, NYC, 2021–2024", "What the model sees — and what it never sees"], `[Speaker B — ~1.5 min] Rows: 89,189 / 104,007 / 120,457 / 135,821 by year (train 193,196). Dropped: disposed at arraignment, unknown decision, $1 nominal bail; one case per arrest cycle. 18 raw case fields → 52 encoded; + borough 57; + judge 242. Later judges "unseen". Leakage blocklist: pretrial supervision ordered at arraignment, contact with pretrial services, bail amount, conditions, outcomes. Data-use: public, de-identified; we add judge anonymisation and small-cell suppression.`));
 }
 
@@ -225,9 +213,9 @@ section("Data");
     ["Misdemeanor", "2%", "5%"],
   ], 0.4, 1.35, 4.2, [2.0, 1.1, 1.1], { fs: 16, rowH: 0.42, rightCols: [1, 2], name: "eda table" });
   keys(s, ["Charge and record: **2% → 51%**", "Same severity, judges **29% to 47%**"], 0.4, 2.9, 4.2, 1.3, 18);
-  s.addImage({ path: __dirname + "/fig_judge_spread.png", x: 4.75, y: 1.3, w: 4.85, h: 3.5, objectName: "judge spread figure" });
+  s.addImage({ path: __dirname + "/fig_judge_spread.png", x: 4.75, y: 1.25, w: 4.7, h: 3.4, objectName: "judge spread figure" });
   takeaway(s, "The cases, or **the judge**?", 4.3, 0.4, 4.2, 0.5, 18);
-  note(s, "Training years; judges with ≥ 100 cases; 10th–90th percentile. VFO = violent felony offense. Source: reports/c01_judge_rates.csv.", 4.75, 4.85, 4.85, 0.4, 9.5);
+  note(s, "Training years; judges with ≥ 100 cases; 10th–90th percentile. VFO = violent felony offense. Source: reports/c01_judge_rates.csv.", 4.75, 4.62, 4.7, 0.3, 9.5);
   s.addNotes(notesWith(["First look: the charge sets the level", "First look: judges with the same cases still differ"], `[Speaker B — ~1.5 min] Table: 33.1% / 51.0% / 1.9% / 4.7%. Figure: 108 judges with ≥ 100 felony arraignments; 165 with ≥ 100 misdemeanor. Raw rates, not adjusted for case mix. Boroughs: Queens 10.6%, Manhattan 14.9%.`));
 }
 
@@ -279,7 +267,7 @@ section("Results");
     valAxisMinVal: 0.90, valAxisMaxVal: 0.95, valAxisMajorUnit: 0.01, valAxisLabelFormatCode: "0.00", valAxisLabelFontSize: 9, catAxisLabelFontSize: 11, showLegend: false, barGapWidthPct: 50, ...chartText, objectName: "layers chart" });
   keys(s, ["Borough **+0.004**, judge **+0.003**"], 6.3, 3.95, 3.3, 0.5, 18);
   takeaway(s, "0.935 on 2023 → **0.937 on 2024**: no drop on an unseen year", 4.45, 0.4, 5.7, 0.7, 18);
-  note(s, "CV ± 0.002; 2024 CI [0.935, 0.938]; +0.011 over logistic. Only the chosen model and logistic scored on 2024.", 6.3, 4.5, 3.3, 0.6, 9.5);
+  note(s, "CV ± 0.002; 2024 CI [0.935, 0.938]; +0.011 over logistic. Only the chosen model and logistic scored on 2024.", 6.3, 4.45, 3.3, 0.45, 9);
   s.addNotes(notesWith(["Model comparison", "What the borough and the judge add"], `[Speaker C — ~1.5 min] Baseline + five models from class; why AUC ("always release" = 87% accuracy). All models lose 0.013–0.016 from CV to 2023, XGBoost no more than the others; XGBoost vs logistic on 2023 +0.011 (CI 0.010–0.012). Layers: borough CI [0.004, 0.004], judge [0.003, 0.004]; within violent felonies case 0.808 → full 0.831 (+0.023).`));
 }
 
@@ -301,7 +289,7 @@ section("Results");
     showTitle: true, title: "Permutation importance (2024 test)", titleFontSize: 11, titleColor: PURPLE, titleFontFace: "+mn-lt",
     showValAxisTitle: true, valAxisTitle: "Drop in ROC-AUC when shuffled", valAxisTitleFontSize: 9, valAxisTitleColor: GREY, valAxisTitleFontFace: "+mn-lt", showCatAxisTitle: true, catAxisTitle: "Input group", catAxisTitleFontSize: 9, catAxisTitleColor: GREY, catAxisTitleFontFace: "+mn-lt",
     valAxisMinVal: 0, valAxisMaxVal: 0.32, valAxisLabelFontSize: 9, catAxisLabelFontSize: 10.5, catAxisOrientation: "maxMin", showLegend: false, barGapWidthPct: 40, ...chartText, objectName: "perm chart" });
-  takeaway(s, "**Charge dominates.** What the model uses — not what causes the decision.", 4.55, 0.4, 9.2, 0.5, 18);
+  takeaway(s, "**Charge dominates.** What the model uses — not what causes the decision.", 4.42, 0.4, 9.2, 0.5, 18);
   s.addNotes(notesWith(["What has the model learned?", "What the model relies on"], `[Speaker C — ~1.5 min] Counts: all 135,821 (12.0%), misdemeanors 93,538 (3.2%), felonies 42,283 (31.6%), violent felonies 22,031 (43.5%). Permutation: grouped shuffles, 5 repeats, groups fixed before looking. Judge code ranks second in SHAP but low in permutation: 160+ categories each move individual predictions a little without changing ranking much. Answers the instructor's feedback point 1 (what has it learned).`));
 }
 
@@ -311,7 +299,7 @@ section("Results");
 {
   const s = titled("Models and results", "Mr. Gru: the case says 58%; the judge can add 50");
   s.addChart(pres.ChartType.bar, [{ name: "P(bail or remand)", labels: ["Mr. Gru as filed", "+ one prior misdemeanor", "+ one pending case", "+ both", "Appearance ticket instead", "Age 45 instead of 30"], values: [0.585, 0.709, 0.783, 0.841, 0.116, 0.528] }], {
-    x: 0.4, y: 1.3, w: 5.0, h: 3.2, barDir: "bar", chartColors: [ORANGE, PALE, PALE, PALE, PALE, PALE], invertedColors: [ORANGE], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFormatCode: "0%",
+    x: 0.4, y: 1.25, w: 5.0, h: 3.0, barDir: "bar", chartColors: [ORANGE, PALE, PALE, PALE, PALE, PALE], invertedColors: [ORANGE], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFormatCode: "0%",
     showTitle: true, title: "Change the file (case-only model)", titleFontSize: 11, titleColor: PURPLE, titleFontFace: "+mn-lt",
     showValAxisTitle: true, valAxisTitle: "Predicted P(bail or remand)", valAxisTitleFontSize: 9, valAxisTitleColor: GREY, valAxisTitleFontFace: "+mn-lt", showCatAxisTitle: true, catAxisTitle: "Scenario", catAxisTitleFontSize: 9, catAxisTitleColor: GREY, catAxisTitleFontFace: "+mn-lt",
     valAxisMinVal: 0, valAxisMaxVal: 1, valAxisLabelFontSize: 9, valAxisLabelFormatCode: "0%", catAxisLabelFontSize: 10.5, catAxisOrientation: "maxMin", showLegend: false, barGapWidthPct: 35, ...chartText, objectName: "case chart" });
@@ -323,10 +311,10 @@ section("Results");
     ["Brooklyn", "57%", "21% – 75%"],
     ["Bronx", "60%", "23% – 77%"],
     ["Staten Island", "78%", "78% – 85%"],
-  ], 5.7, 1.65, 3.9, [1.6, 1.0, 1.3], { fs: 12.5, rowH: 0.32, rightCols: [1, 2], name: "case county" });
-  keys(s, ["Maya: **prepare for bail**", "Oversight: **review this spread**"], 5.7, 3.7, 3.9, 0.8, 18);
-  takeaway(s, "Judge effect: **small on average** (misdemeanors, judges agree), **large in felony cases** like this.", 4.5, 0.4, 9.2, 0.6, 18);
-  note(s, "Composite case scored by the frozen models (2024 settings). Judge range = min–max over judges with ≥ 100 cases in that borough.", 0.4, 5.1, 9.2, 0.25, 9.5);
+  ], 5.7, 1.65, 3.9, [1.6, 1.0, 1.3], { fs: 12, rowH: 0.29, rightCols: [1, 2], name: "case county" });
+  keys(s, ["Maya: **prepare for bail**", "Oversight: **review this spread**"], 5.7, 3.45, 3.9, 0.8, 18);
+  takeaway(s, "Judge effect: **small on average** (misdemeanors, judges agree), **large in felony cases** like this.", 4.32, 0.4, 9.2, 0.55, 18);
+  note(s, "Composite case scored by the frozen models (2024 settings). Judge range = min–max over judges with ≥ 100 cases in that borough.", 0.4, 4.9, 9.2, 0.2, 9);
   s.addNotes(notesWith(["Back to Mr. Gru: change the file", "Back to Mr. Gru: change the courtroom"], `[Speaker D — ~1.5 min] reports/a108_*. Staten Island: only 5 judges — say so or skip the row. Case-only: as filed 58.5%; +1 prior misdemeanor 70.9%; +1 pending 78.3%; both 84.1%; appearance-ticket arrest 11.6%; age 45 52.8%. Real 2024 cases like Mr. Gru (n = 1,745): 49% bail or remand. Full model: "typical judge" = unseen-judge code; range over judges with ≥ 100 cases (Queens 27, Manhattan 28, Brooklyn 34, Bronx 25, Staten Island 5). Predictions of the historical pattern, not advice.`));
 }
 
@@ -339,13 +327,13 @@ section("Responsible AI");
   s.addChart(pres.ChartType.bar, [
     { name: "Black (n = 76,927)", labels: ["Flag rate", "TPR (recall)", "FPR", "Precision"], values: [0.141, 0.671, 0.060, 0.629] },
     { name: "White (n = 49,318)", labels: ["Flag rate", "TPR (recall)", "FPR", "Precision"], values: [0.098, 0.568, 0.042, 0.620] },
-  ], { x: 0.4, y: 1.3, w: 5.2, h: 3.5, barDir: "col", chartColors: [PURPLE, ORANGE], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFormatCode: "0.00",
+  ], { x: 0.4, y: 1.25, w: 5.2, h: 3.45, barDir: "col", chartColors: [PURPLE, ORANGE], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFormatCode: "0.00",
     showTitle: true, title: "Error rates by race (XGBoost, 2024 test, threshold 0.351)", titleFontSize: 11, titleColor: PURPLE, titleFontFace: "+mn-lt",
     showValAxisTitle: true, valAxisTitle: "Rate (share of cases)", valAxisTitleFontSize: 9, valAxisTitleColor: GREY, valAxisTitleFontFace: "+mn-lt", showCatAxisTitle: true, catAxisTitle: "Metric", catAxisTitleFontSize: 9, catAxisTitleColor: GREY, catAxisTitleFontFace: "+mn-lt",
     valAxisMinVal: 0, valAxisMaxVal: 0.8, valAxisLabelFontSize: 9, catAxisLabelFontSize: 11, showLegend: true, legendPos: "t", legendFontSize: 10, legendFontFace: "+mn-lt", barGapWidthPct: 60, ...chartText, objectName: "disparity chart" });
   keys(s, ["Model flags Black defendants **1.44×** as often", "Judges’ own rates, recovered: **13.2% vs 10.7%** (1.24×)"], 5.85, 1.4, 3.8, 2.6, 18);
   takeaway(s, "It **widens the gap it learned from**", 4.1, 5.85, 3.8, 0.6, 18);
-  note(s, "Race is not a model input. Threshold fixed on 2023. Rate = (flag − FPR)/(TPR − FPR).", 5.85, 4.8, 3.8, 0.4, 9.5);
+  note(s, "Race is not a model input. Threshold fixed on 2023. Rate = (flag − FPR)/(TPR − FPR).", 5.85, 4.72, 3.8, 0.25, 9);
   s.addNotes(notesWith(["Same model, same threshold, different errors by race", "Where does the gap come from?"], `[Speaker D — ~2 min] Week 8 five steps. FNR: White 43% vs Black 33%; precision 0.63 vs 0.62. Detention rate per group = (flag − FPR)/(TPR − FPR): Black (0.141 − 0.060)/(0.671 − 0.060) = 0.132; White (0.098 − 0.042)/(0.568 − 0.042) = 0.107; ratio 1.24; flag ratio 1.44, FPR ratio 1.45. Same pattern on 2023; not driven by borough/judge (case-only FPR 0.065 vs 0.042); concentrated in felonies. Answers the instructor's feedback point 3.`));
 }
 
@@ -362,7 +350,7 @@ section("Responsible AI");
     ["Precision", "0.63", "0.69", "0.62"],
   ], 0.4, 1.35, 9.2, [2.0, 2.4, 2.4, 2.4], { fs: 15, rowH: 0.4, rightCols: [1, 2, 3], name: "adjust" });
   keys(s, ["Higher threshold for Black defendants (set on 2023): **FPR and TPR equalise**", "Price: **11 points of recall**; group thresholds by race are **legally contested**"], 0.4, 3.5, 9.2, 1.2, 18);
-  takeaway(s, "We show what is possible and what it costs. **The choice is not ours.**", 4.7, 0.4, 9.2, 0.5, 18);
+  takeaway(s, "We show what is possible and what it costs. **The choice is not ours.**", 4.45, 0.4, 9.2, 0.5, 18);
   s.addNotes(notesWith(["A group threshold can equalise the errors — at a cost"], `[Speaker E — ~1.5 min] Three layers from Week 8: before (race not an input; borough/judge not the source), in the model (reweighting — next step), after (this threshold). Threshold found on 2023 (0.488), applied to 2024 without re-search. After adjustment equalised odds approximately holds and precision diverges. RAI checklist and model card in the appendix.`));
 }
 
@@ -386,8 +374,8 @@ section("Conclusion");
 section("Appendix");
 {
   const s = pres.addSlide({ masterName: "SECTION", sectionTitle: "Appendix" });
-  s.addText("Appendix", { x: 0, y: 1.9, w: 10, h: 1.0, fontSize: 40, bold: true, color: PURPLE, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "appendix title" });
-  s.addText("A1 Responsible AI checklist · A2 Model card · A3 “Supervision” leakage check\nA4 Sample flow and tuning grids · A5 Calibration and confusion matrix · A6 Borough and judge residuals", { x: 0.7, y: 2.95, w: 8.6, h: 0.9, fontSize: 14, color: GREY, align: "center", margin: 0, isTextBox: true, objectName: "appendix list" });
+  s.addText("Appendix", { x: 1.0, y: 1.6, w: 8, h: 1.0, fontSize: 40, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "appendix title" });
+  s.addText("A1 Responsible AI checklist · A2 Model card · A3 “Supervision” leakage check\nA4 Sample flow and tuning grids · A5 Calibration and confusion matrix · A6 Borough and judge residuals", { x: 1.0, y: 2.7, w: 8.0, h: 0.9, fontSize: 14, color: "E6DDF2", align: "center", margin: 0, isTextBox: true, objectName: "appendix list" });
 }
 {
   const s = titled("Appendix", "A1 · Responsible AI checklist");
@@ -410,7 +398,7 @@ section("Appendix");
     ["Metrics", "2024 test: AUC 0.937 [0.935, 0.938], AP 0.689, Brier 0.061. By race: Black TPR 0.67 / FPR 0.060, White 0.57 / 0.042; precision 0.63 / 0.62; AUC ≈ 0.935 in both groups."],
     ["Limits", "Label = historical decision; unequal FPR by race at a common threshold (1.4×), from different base rates; record fields with undocumented timing; non-random judge assignment; law changed inside the window."],
     ["Reproducibility", "random_state 408; split and rules in src/config.py; data download dates and hashes in data/README.md; scripts/run_all.sh rebuilds everything; frozen spec and test run log in reports/."],
-  ], 0.4, 1.3, 9.2, [1.6, 7.6], { fs: 12, rowH: 0.6, name: "model card" });
+  ], 0.4, 1.3, 9.2, [1.6, 7.6], { fs: 11.5, rowH: 0.56, name: "model card" });
 }
 {
   const s = titled("Appendix", "A3 · The “supervision” field is not leakage");
@@ -453,7 +441,7 @@ section("Appendix");
     { name: "Perfect calibration", labels: ["0.000", "0.001", "0.002", "0.003", "0.006", "0.018", "0.049", "0.106", "0.268", "0.690"], values: [0.000, 0.001, 0.002, 0.003, 0.006, 0.018, 0.049, 0.106, 0.268, 0.690] },
   ], { x: 0.4, y: 1.3, w: 4.6, h: 3.2, chartColors: [PURPLE, ORANGE], lineSize: 2, lineDataSymbol: "circle", lineDataSymbolSize: 6, showLegend: true, legendPos: "t", legendFontSize: 10, legendFontFace: "+mn-lt",
     valAxisMinVal: 0, valAxisMaxVal: 0.8, valAxisLabelFontSize: 9, catAxisLabelFontSize: 9, catAxisTitle: "Mean predicted probability (decile)", showCatAxisTitle: true, catAxisTitleFontSize: 10, valAxisTitle: "Observed bail/remand rate", showValAxisTitle: true, valAxisTitleFontSize: 10, ...chartText, objectName: "calibration chart" });
-  note(s, "XGBoost full set, 2024 test, ten equal-size bins (13,582 cases each). Mean predicted 11.4% vs. observed 12.0%: slight under-prediction in the upper-middle deciles.", 0.4, 4.55, 4.6, 0.6, 10.5);
+  note(s, "XGBoost full set, 2024 test, ten equal-size bins (13,582 cases each). Mean predicted 11.4% vs. observed 12.0%: slight under-prediction in the upper-middle deciles.", 0.4, 4.45, 4.6, 0.45, 9.5);
   h3(s, "Confusion matrix at the frozen threshold 0.351", 5.2, 1.3, 4.4);
   table(s, [
     ["2024 test", "Predicted release", "Predicted bail / remand"],
@@ -485,25 +473,13 @@ section("Appendix");
 }
 
 (async () => {
-  const OUT = __dirname + "/Group5_Final_Presentation.pptx";
-  await pres.writeFile({ fileName: OUT });
-  await applyTheme(OUT, THEME);
-  // unify every font slot of the theme (latin, east-asian, complex-script) on Calibri
-  const { execSync } = require("child_process");
-  execSync(`python3 - <<'PY'
-import zipfile, shutil, re, os
-p = "${OUT}"; tmp = p + ".tmp"
-zin = zipfile.ZipFile(p); zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
-for item in zin.infolist():
-    data = zin.read(item.filename)
-    if item.filename.startswith("ppt/theme/") and item.filename.endswith(".xml"):
-        x = data.decode("utf-8")
-        x = re.sub(r'<a:ea typeface="[^"]*"/>', '<a:ea typeface="Calibri"/>', x)
-        x = re.sub(r'<a:cs typeface="[^"]*"/>', '<a:cs typeface="Calibri"/>', x)
-        x = re.sub(r'<a:font script="[^"]*" typeface="[^"]*"/>', '', x)
-        data = x.encode("utf-8")
-    zout.writestr(item, data)
-zin.close(); zout.close(); shutil.move(tmp, p)
-PY`);
-  console.log("written");
+  const RAW = __dirname + "/_build_raw.pptx", OUT = __dirname + "/Group5_Final_Presentation.pptx";
+  const TPL = __dirname + "/template/1 Slashes - Widescreen.pptx";
+  await pres.writeFile({ fileName: RAW });
+  await applyTheme(RAW, THEME);
+  // swap in the Northwestern "Slashes" template (master, layouts, theme, artwork)
+  const { execFileSync } = require("child_process");
+  execFileSync("python3", ["-I", __dirname + "/apply_nu_template.py", RAW, TPL, OUT], { stdio: "inherit" });
+  require("fs").unlinkSync(RAW);
+  console.log("written", OUT);
 })();
