@@ -98,20 +98,13 @@ const chartText = { dataLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
 section("Introduction");
 {
   const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Introduction" });
-  // cover art (template image4.jpg) is inserted behind these boxes by scripts/apply_nu_template.py
-  s.addText("SE_POL 408 · Fall 2026 · Group 5", { x: 1.4, y: 0.35, w: 7.0, h: 0.3, fontSize: 12, color: "7A5AA6", charSpacing: 2, margin: 0, isTextBox: true, objectName: "course" });
-  s.addText("Predicting Bail and Remand Decisions at NYC Arraignments", { x: 1.4, y: 0.65, w: 7.0, h: 1.0, fontSize: 26, bold: true, color: PURPLE, margin: 0, valign: "middle", isTextBox: true, objectName: "title" });
-  table(s, [
-    ["Member", "Role", "Presents"],
-    ["Shuyi Niu", "Baseline models, evaluation, model comparison", "Slides 1–3"],
-    ["Xinhui Zong", "Features, leakage rules, literature check", "Slides 4–6"],
-    ["Yanqi Wu", "Ensemble models, importance, deck", "Slides 7–9"],
-    ["Yixuan Wen", "Court and judge analysis, fairness audit", "Slides 10–11"],
-    ["Yiling Long", "Data pipeline, sample rules, final test, repository", "Slides 12–13, Q&A"],
-  ], 1.4, 1.85, 7.1, [1.5, 4.0, 1.6], { fs: 13, rowH: 0.3, name: "team" });
-  takeaway(s, "One repo · one branch each · every PR reviewed · full re-run each milestone", 3.85, 1.4, 7.1, 0.45, 15);
-  s.addText("Instructor: Dr. Ruhan Circi · December 2026 · github.com/POL408-Team5/ny-pretrial-detention", { x: 2.9, y: 4.32, w: 5.6, h: 0.3, fontSize: 10, color: GREY, margin: 0, isTextBox: true, objectName: "meta" });
-  s.addNotes(notesWith(["__title__", "Five people, one repository"], `[Speaker A · Shuyi — ~1 min] Title, team, how we worked. AI tools for code and checking; every number from our own code.
+  // cover art (template image4.jpg) is inserted behind these boxes by apply_nu_template.py
+  s.addText("SE_POL 408 · Fall 2026", { x: 2.3, y: 0.95, w: 6.2, h: 0.35, fontSize: 14, color: "7A5AA6", charSpacing: 2, margin: 0, isTextBox: true, objectName: "course" });
+  s.addText("Predicting Bail and Remand Decisions at NYC Arraignments", { x: 2.3, y: 1.35, w: 6.2, h: 1.5, fontSize: 30, bold: true, color: PURPLE, margin: 0, valign: "middle", isTextBox: true, objectName: "title" });
+  s.addText("What the charge, the borough and the judge each add — and what a defender and a court could do with it", { x: 2.3, y: 2.95, w: 6.2, h: 0.6, fontSize: 15, color: GREY, margin: 0, isTextBox: true, objectName: "subtitle" });
+  s.addText("Group 5 · Shuyi Niu · Xinhui Zong · Yanqi Wu · Yixuan Wen · Yiling Long", { x: 2.3, y: 3.7, w: 6.2, h: 0.35, fontSize: 14, bold: true, color: PURPLE, margin: 0, isTextBox: true, objectName: "team line" });
+  s.addText("Instructor: Dr. Ruhan Circi · December 2026", { x: 2.6, y: 4.05, w: 5.9, h: 0.3, fontSize: 12, color: GREY, margin: 0, isTextBox: true, objectName: "meta" });
+  s.addNotes(notesWith(["__title__"], `[Speaker A · Shuyi — 20 s] Title.
 
 AI Use Statement (Group 5)
 Tools: Claude (Anthropic) — Yiling; Codex (OpenAI) — Shuyi, Yanqi, Yixuan, Xinhui.
@@ -119,6 +112,24 @@ Used for: writing and reviewing code (sample construction, feature pipeline, mod
 Done ourselves: the question and target, sample rules, feature sets, metric and validation design, PR reviews, the model choice, and freezing the specification before the one-time 2024 test.
 Example prompt (Yiling → Claude): "Refit the frozen XGBoost on 2021–2023 with judge_id_final, score 2024 once, and refuse to run unless the frozen spec is committed and no test has been run before."
 Fixed or rejected: the AI cast the hexadecimal case ID to an integer (kept as text); it proposed using 2023 data for early stopping (rejected: that would leak the model-selection year).`));
+}
+
+// =====================================================================
+// 2  Team and collaboration
+// =====================================================================
+{
+  const s = titled("Team and collaboration", "Five people, one repository");
+  table(s, [
+    ["Member", "Role", "Presents"],
+    ["Shuyi Niu", "Baseline models, evaluation, model comparison", "Slides 1–4"],
+    ["Xinhui Zong", "Features, leakage rules, literature check", "Slides 5–7"],
+    ["Yanqi Wu", "Ensemble models, importance, deck", "Slides 8–10"],
+    ["Yixuan Wen", "Court and judge analysis, fairness audit", "Slides 11–12"],
+    ["Yiling Long", "Data pipeline, sample rules, final test, repository", "Slides 13–14, Q&A"],
+  ], 0.5, 1.35, 9.0, [1.7, 5.2, 2.1], { fs: 16, rowH: 0.42, name: "team" });
+  s.addText("How we worked", { x: 0.5, y: 4.0, w: 9.0, h: 0.3, fontSize: 18, bold: true, color: PURPLE, margin: 0, isTextBox: true, objectName: "h how" });
+  takeaway(s, "**One repo**, one branch each · every pull request **reviewed by a teammate** · full pipeline **re-run from scratch** before each milestone · AI tools for code and checking, every number from **our own code**", 4.3, 0.5, 9.0, 0.6, 15);
+  s.addNotes(notesWith(["Five people, one repository"], `[Speaker A · Shuyi — 40 s] Roles are what each person built; the Presents column is the speaking order.`));
 }
 
 // =====================================================================
@@ -386,7 +397,7 @@ section("Appendix");
     ["3 Explore", "Do missing values differ by group?", "Criminal-history match missing 0.9–1.3% in every race group (flat)"],
     ["4 Model", "Seed, pipeline, validation folds", "random_state 408; preprocessing inside the pipeline; 5-fold CV on 2021–22; 2023 selection; 2024 test once"],
     ["5 Evaluate", "Rates by group with sample sizes", "Flag rate, TPR, FPR, precision by race, ethnicity, gender, age; cells < 100 suppressed"],
-    ["6 Deploy", "Model card, limits, AI statement, privacy", "Model card (A2); limitations (slide 13); AI Use Statement (slide 1 notes); judges anonymised, no single case shown"],
+    ["6 Deploy", "Model card, limits, AI statement, privacy", "Model card (A2); limitations (slide 14); AI Use Statement (slide 1 notes); judges anonymised, no single case shown"],
   ], 0.4, 1.3, 9.2, [1.2, 3.0, 5.0], { fs: 11.5, rowH: 0.5, name: "checklist" });
 }
 {
