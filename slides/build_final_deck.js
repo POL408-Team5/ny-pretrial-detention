@@ -115,11 +115,11 @@ section("Introduction");
   s.addText("Predicting Bail and Remand Decisions at NYC Arraignments", { x: 0.6, y: 1.45, w: 8.8, h: 0.8, fontSize: 26, bold: true, color: PURPLE, margin: 0, valign: "middle", isTextBox: true, objectName: "title" });
   table(s, [
     ["Member", "Role", "Presents"],
-    ["Yiling Long", "Data pipeline, sample rules, final test, repository", "Slides 1–4"],
-    ["Xinhui Zong", "Features, leakage rules, proxy variables", "Slides 5–7"],
-    ["Shuyi Niu", "Baseline models, evaluation, model comparison", "Slides 8–10"],
-    ["Yixuan Wen", "Court and judge analysis, fairness audit", "Slides 11–12"],
-    ["Yanqi Wu", "Ensemble models, importance, deck", "Slide 13, Q&A"],
+    ["Yiling Long", "Data pipeline, sample rules, final test, repository", "Slides 1–3"],
+    ["Xinhui Zong", "Features, leakage rules, literature check", "Slides 4–6"],
+    ["Shuyi Niu", "Baseline models, evaluation, model comparison", "Slides 7–9"],
+    ["Yixuan Wen", "Court and judge analysis, fairness audit", "Slides 10–11"],
+    ["Yanqi Wu", "Ensemble models, importance, deck", "Slides 12–13, Q&A"],
   ], 0.6, 2.4, 8.8, [1.7, 5.2, 1.9], { fs: 14, rowH: 0.34, name: "team" });
   takeaway(s, "One repo · one branch each · every PR reviewed · full re-run each milestone", 4.6, 0.6, 8.8, 0.5, 18);
   s.addText("Instructor: Dr. Ruhan Circi · December 2026 · github.com/POL408-Team5/ny-pretrial-detention", { x: 0.6, y: 5.2, w: 8.8, h: 0.3, fontSize: 10, color: GREY, margin: 0, isTextBox: true, objectName: "meta" });
@@ -190,7 +190,7 @@ Steps: CPL 140.20(1) "without unnecessary delay"; Maxian (1991) > 24 h presumpti
   ], 0.4, 1.35, 9.2, [2.6, 4.2, 2.4], { fs: 14, rowH: 0.65, name: "lit" });
   takeaway(s, "Pre-2019 data, **what detention does** → post-reform data, **how the decision is made**", 4.1, 0.4, 9.2, 0.7, 18);
   note(s, "Also Dobbie, Goldin & Yang (2018), AER 108(2). All sources checked against the publisher’s page or the statute text (docs/背景与文献核实.md).", 0.4, 4.9, 9.2, 0.35, 9.5);
-  s.addNotes(notesWith(["What is already known"], `[Speaker A — ~1 min] Kleinberg: they predict flight risk and note outcomes are only observed for released people — our reason for predicting the judge's decision rather than re-offending. Arnold: we audit, we don't identify causes. Dobbie, Goldin & Yang (AER 2018): conviction + lower employment — if asked.`));
+  s.addNotes(notesWith(["What is already known"], `[Speaker B — ~1 min] Kleinberg: they predict flight risk and note outcomes are only observed for released people — our reason for predicting the judge's decision rather than re-offending. Arnold: we audit, we don't identify causes. Dobbie, Goldin & Yang (AER 2018): conviction + lower employment — if asked.`));
 }
 
 // =====================================================================
@@ -254,7 +254,7 @@ section("Method");
     if (i < steps.length - 1) s.addShape(pres.ShapeType.rightArrow, { x: x + w - 0.02, y: y0 + 0.65, w: gap + 0.04, h: 0.25, fill: { color: ORANGE }, line: { color: ORANGE }, objectName: "arrow " + i });
   });
   keys(s, ["Metric **ROC-AUC**: 12.8% positives, so accuracy misleads", "Preprocessing refit **inside every fold**", "Judge codes from **fitting years only**", "2024 scored **once**, from a frozen spec"], 0.4, 3.1, 9.2, 2.0, 18);
-  s.addNotes(notesWith(["Tune on 2021–22, choose on 2023, test once on 2024", "Three guards against leakage"], `[Speaker B — ~2 min] Models: rule baseline (charge class × violent flag), logistic (L2), LASSO, decision tree, random forest, XGBoost; grid search, 5-fold stratified CV; grids in A4. XGBoost tree count by early stopping on a 20% slice of the training fold. Frozen 11/16, refit 2021–23, 2024 scored once on 11/15; run log blocks a second run. 28% of 2024 cases have an unseen judge. Supervision = probation/parole status at arraignment (pre-arraignment fact); the leaky field (pretrial supervision ordered by the judge) was blocklisted; dropping supervision changes AUC by 0.001 (A3).`));
+  s.addNotes(notesWith(["Tune on 2021–22, choose on 2023, test once on 2024", "Three guards against leakage"], `[Speaker C — ~2 min] Models: rule baseline (charge class × violent flag), logistic (L2), LASSO, decision tree, random forest, XGBoost; grid search, 5-fold stratified CV; grids in A4. XGBoost tree count by early stopping on a 20% slice of the training fold. Frozen 11/16, refit 2021–23, 2024 scored once on 11/15; run log blocks a second run. 28% of 2024 cases have an unseen judge. Supervision = probation/parole status at arraignment (pre-arraignment fact); the leaky field (pretrial supervision ordered by the judge) was blocklisted; dropping supervision changes AUC by 0.001 (A3).`));
 }
 
 // =====================================================================
@@ -327,7 +327,7 @@ section("Results");
   keys(s, ["Maya: **prepare for bail**", "Oversight: **review this spread**"], 5.7, 3.7, 3.9, 0.8, 18);
   takeaway(s, "Judge effect: **small on average** (misdemeanors, judges agree), **large in felony cases** like this.", 4.5, 0.4, 9.2, 0.6, 18);
   note(s, "Composite case scored by the frozen models (2024 settings). Judge range = min–max over judges with ≥ 100 cases in that borough.", 0.4, 5.1, 9.2, 0.25, 9.5);
-  s.addNotes(notesWith(["Back to Mr. Gru: change the file", "Back to Mr. Gru: change the courtroom"], `[Speaker C — ~1.5 min] reports/a108_*. Case-only: as filed 58.5%; +1 prior misdemeanor 70.9%; +1 pending 78.3%; both 84.1%; appearance-ticket arrest 11.6%; age 45 52.8%. Real 2024 cases like Mr. Gru (n = 1,745): 49% bail or remand. Full model: "typical judge" = unseen-judge code; range over judges with ≥ 100 cases (Queens 27, Manhattan 28, Brooklyn 34, Bronx 25, Staten Island 5). Predictions of the historical pattern, not advice.`));
+  s.addNotes(notesWith(["Back to Mr. Gru: change the file", "Back to Mr. Gru: change the courtroom"], `[Speaker D — ~1.5 min] reports/a108_*. Staten Island: only 5 judges — say so or skip the row. Case-only: as filed 58.5%; +1 prior misdemeanor 70.9%; +1 pending 78.3%; both 84.1%; appearance-ticket arrest 11.6%; age 45 52.8%. Real 2024 cases like Mr. Gru (n = 1,745): 49% bail or remand. Full model: "typical judge" = unseen-judge code; range over judges with ≥ 100 cases (Queens 27, Manhattan 28, Brooklyn 34, Bronx 25, Staten Island 5). Predictions of the historical pattern, not advice.`));
 }
 
 // =====================================================================
@@ -363,7 +363,7 @@ section("Responsible AI");
   ], 0.4, 1.35, 9.2, [2.0, 2.4, 2.4, 2.4], { fs: 15, rowH: 0.4, rightCols: [1, 2, 3], name: "adjust" });
   keys(s, ["Higher threshold for Black defendants (set on 2023): **FPR and TPR equalise**", "Price: **11 points of recall**; group thresholds by race are **legally contested**"], 0.4, 3.5, 9.2, 1.2, 18);
   takeaway(s, "We show what is possible and what it costs. **The choice is not ours.**", 4.7, 0.4, 9.2, 0.5, 18);
-  s.addNotes(notesWith(["A group threshold can equalise the errors — at a cost"], `[Speaker D — ~1.5 min] Three layers from Week 8: before (race not an input; borough/judge not the source), in the model (reweighting — next step), after (this threshold). Threshold found on 2023 (0.488), applied to 2024 without re-search. After adjustment equalised odds approximately holds and precision diverges. RAI checklist and model card in the appendix.`));
+  s.addNotes(notesWith(["A group threshold can equalise the errors — at a cost"], `[Speaker E — ~1.5 min] Three layers from Week 8: before (race not an input; borough/judge not the source), in the model (reweighting — next step), after (this threshold). Threshold found on 2023 (0.488), applied to 2024 without re-search. After adjustment equalised odds approximately holds and precision diverges. RAI checklist and model card in the appendix.`));
 }
 
 // =====================================================================
@@ -485,7 +485,25 @@ section("Appendix");
 }
 
 (async () => {
-  await pres.writeFile({ fileName: "/home/claude/final/Group5_Final_Presentation.pptx" });
-  await applyTheme("/home/claude/final/Group5_Final_Presentation.pptx", THEME);
+  const OUT = __dirname + "/Group5_Final_Presentation.pptx";
+  await pres.writeFile({ fileName: OUT });
+  await applyTheme(OUT, THEME);
+  // unify every font slot of the theme (latin, east-asian, complex-script) on Calibri
+  const { execSync } = require("child_process");
+  execSync(`python3 - <<'PY'
+import zipfile, shutil, re, os
+p = "${OUT}"; tmp = p + ".tmp"
+zin = zipfile.ZipFile(p); zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
+for item in zin.infolist():
+    data = zin.read(item.filename)
+    if item.filename.startswith("ppt/theme/") and item.filename.endswith(".xml"):
+        x = data.decode("utf-8")
+        x = re.sub(r'<a:ea typeface="[^"]*"/>', '<a:ea typeface="Calibri"/>', x)
+        x = re.sub(r'<a:cs typeface="[^"]*"/>', '<a:cs typeface="Calibri"/>', x)
+        x = re.sub(r'<a:font script="[^"]*" typeface="[^"]*"/>', '', x)
+        data = x.encode("utf-8")
+    zout.writestr(item, data)
+zin.close(); zout.close(); shutil.move(tmp, p)
+PY`);
   console.log("written");
 })();
