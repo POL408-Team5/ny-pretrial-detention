@@ -1,0 +1,7 @@
+variant,p_case_only
+"Mr. R (no record, age 30, custody arrest)",0.5847743153572083
++ one prior misdemeanor,0.7088510990142822
++ one pending non-violent case,0.7833605408668518
++ both,0.8414510488510132
+"same case, arrested by appearance ticket (DAT)",0.11618900299072266
+"same case, age 45",0.5279278755187988

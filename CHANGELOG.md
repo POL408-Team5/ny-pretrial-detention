@@ -18,6 +18,10 @@
 
 ## A 数据与特征（Yiling Long、Xinhui Zong）
 
+- 2026-11-30 · Yiling Long · 期末汇报 deck `slides/Group5_Final_Presentation.pptx`（13 页正文 + 6 页附录，生成脚本 `slides/build_final_deck.js`）；回应老师 11/26 意见：A1-08 测试年分层 AUC（`reports/a107_test_auc_within_strata.csv`）、A1-09 合成案例 Mr. R 的 what-if / 按县 / 按法官预测（`reports/a108_case_scenario_*.csv`，非真实单案）、A1-10 `supervision` 泄露核查（字典定义 + 去掉该字段的验证集敏感性 `reports/a109_supervision_dropped_valid.csv`）；按 TPR/FPR/标记率反推分种族实际羁押率 · `slides/`、`reports/a107–a109`、`docs/分工与时间线.md`
+- 2026-11-22 · Yiling Long · 数据分析里程碑 deck `slides/Group5_Prediction_Analysis_Milestone.pptx`（4 页 + 封面）；旧里程碑文件删除 · `slides/`
+- 2026-11-19 · Yiling Long · C-05：按 Week 8 课件口径的分种族差异分析（标记率、TPR、FPR、精确率、分组阈值调整、等化阈值）；`src/fairness.py` 新增 `disparity_rates`、`rate_comparison`、`equalizing_threshold` 及测试 · `reports/c05_*`、`docs/公平性分析_按Week8课件修订_2026-11-19.md`
+- 2026-11-16 · Yiling Long · 冻结记录 `docs/冻结记录_2026-11-16.md`；2024 测试于 11/15 21:29 一次性运行（代码 759a40e，日志 `reports/bd07_test_run_log.json`），此后模型与阈值未改 · `reports/bd07_*`、`reports/e03_test_*`、`reports/c03_test_*`、`reports/c04_test_*`
 - 2026-11-15 · Yiling Long · BD-07 最终测试代码 `src/final_test.py`（冻结 → dry run → 一次性测试，带锁；dry run 复现验证集 AUC）；E-03 `src/explain.py` + notebook 09；测试年公平性 notebook 10；notebook 08 补 logit CASE_COURT 阈值；`run_all.sh` 改为 5 步；新增 5 个测试（共 65）；交接改为组员负责审核与呈现 · `src/`、`notebooks/08–10`、`scripts/`、`tests/`、`docs/` · 本地合并
 - 2026-11-15 · Yiling Long · 合并 E-02（PR #7）和 BD-06；notebook 07 增加“本地重跑”模式（notebook 06 重跑后 XGBoost 预测不逐字节相同，改为核对本次 `e02_metrics.csv`）；`run_all.sh` 单个 notebook 上限 1 → 4 小时；代做 C-02（`fairness.py`：`choose_threshold`、`predict_label`、`group_metrics`、`residuals`，6 个测试）和 C-03 验证集部分（notebook 08）；D14 敏感性（`sensitivity.py --d14`）；冻结记录草案。Yiling 本地全量重跑：E-02 验证集 AUC 与 Yanqi 的发布结果最大相差 0.00007，BD-06 结论不变；仓库里的 `e02_*`、`bd06_*` 结果现在是本地重跑版本 · `src/`、`tests/`、`notebooks/07–08`、`scripts/`、`reports/a106_*`、`reports/c0*`、`docs/` · 本地合并
 - 2026-11-13 · Yiling Long · [接口] A1-06：`build_sample` 加两个开关参数（默认取 config，主样本不变）；`config.SENSITIVITY_VARIANTS`；`build_dataset --sensitivity`；新增 `src/sensitivity.py` 和验证集结果；A1-07 法律背景与文献核实 · `src/`、`reports/a106_*`、`reports/sample_flow_*`、`docs/背景与文献核实.md`、`README.md` · 本地合并
