@@ -47,7 +47,7 @@ Thanks. Three studies on this slide shaped our project.
 The first one you've already heard about. It looked at about a million New York City cases, and found that for felony defendants, being held before trial raised the chance of conviction by 13 points.
 The second is the closest to us. It‘s also New York City, but before the reform, and it found that judges’ release decisions are pretty predictable.
 The third, from Miami and Philadelphia, found bias against Black defendants. That‘s why we check our errors by race later on.
-But all three use data from before 2019, and they ask what detention does to people. We use the years after the reform, and ask how the decision gets made: how consistent it is, and how fair.
+But all three use data from before 2020, and they ask what detention does to people. We use the years after the reform, and ask how the decision gets made: how consistent it is, and how fair.
 
 ### 第 6 数据（159 词）
 
