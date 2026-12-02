@@ -14,8 +14,8 @@
 | B · Xinhui | 5–7 | 362 | 2.8 分钟 |
 | C · Yanqi | 8–10 | 405 | 3.1 分钟 |
 | D · Yixuan | 11–12 | 446 | 3.4 分钟 |
-| E · Yiling | 13–14 + Q&A | 418 | 3.2 分钟 |
-| 合计 | | 2028 | 15.6 分钟（留 2.4 分钟余量） |
+| E · Yiling | 13–14 + Q&A | 459 | 3.5 分钟 |
+| 合计 | | 2069 | 15.9 分钟（留 2.1 分钟余量） |
 
 ---
 
@@ -93,17 +93,17 @@ Where does the gap come from? From the flag rate, the true positive rate and the
 
 ## Speaker E · Yiling（第 13–14 + Q&A 页）
 
-### 第 13 分组阈值（131 词）
+### 第 13 分组阈值（199 词）
 
-Thank you. Can we fix it? From class, three places to act: before, in, and after the model. Before: race is not an input, and the gap does not come from the borough or judge. In the model: reweighting or fairness constraints, which we list as next steps. After the model, which we tried: a group threshold. We chose a higher threshold for Black defendants on 2023 and applied it unchanged to 2024. False alarms drop to 3.8 percent and the true positive rate to 0.56, both now equal to the White group. The price: eleven points of recall, more cases where the defense is not warned. And group thresholds by race are legally contested in court. We show what is possible and what it costs. The choice is not ours.
+Thank you. So Yixuan showed that the model flags Black defendants more often, because the decisions it learned from did. Can we correct that? From class, there are three places to act: before, in, and after the model. Before: race is not an input, and the gap does not come from the borough or judge. In the model: reweighting or fairness constraints, which we list as next steps. After the model, which we tried: a separate threshold for each group. Everyone started with the same cut-off, 0.351. On 2023 data we found a higher cut-off for Black defendants, 0.488, and applied it unchanged to 2024. False alarms for Black defendants drop from six percent to 3.8, and recall from 0.67 to 0.56. Both now match the White group. But look at what that means in practice. Out of every thousand Black defendants, about nineteen fewer people are wrongly flagged, and about fifteen more people who did get bail are missed, so their lawyer is not warned. You cannot have both. And setting different cut-offs by race is legally contested in a court. So which error matters more is a decision for the court, not something the model can settle.
 
-### 第 14 结论 + 局限（287 词）
+### 第 14 结论 + 局限（260 词）
 
-To conclude, back to our two users. Maya, the night before: the file points to bail, so she lines up the bail fund and drafts a request for conditions. The court's research office, afterwards: for the same files, Queens runs four points above the model, the Bronx two below, and about half of the judges differ significantly. That is their review list, not a ranking of judges. Four findings. Bail decisions mostly follow the case: AUC 0.93 on a year the model never saw, which fits a law that ties bail to the charge. The borough and the judge add little on average, more where the judge has discretion. About one in three bail decisions is not anticipated from the file: judgment, or facts the data does not hold. So this is a preparation and monitoring aid, not a decision tool. And the errors are unequal by race because the decisions were.
+To conclude, back to our two users. Maya, the night before: Mr. Gru's file points to bail, around sixty percent, so tonight she lines up the bail fund and drafts a request for conditions. The court's research office, after the fact: for files that look alike, Queens sets bail about four points more often than the case alone would predict, and the Bronx about two points less. Around half of the judges also differ clearly from what their cases predict, about a third above and a fifth below. That does not mean those judges are wrong; judges are not randomly assigned. It tells the office where to start reviewing. Four findings. Bail decisions mostly follow the case: AUC 0.93 on a year the model never saw, which fits a law that ties bail to the charge. The borough and the judge add little on average, more where the judge has discretion. About one in three bail decisions is not anticipated from the file: judgment, or facts the data does not hold. So this is a preparation and monitoring aid, not a decision tool. And the errors are unequal by race because the decisions were.
 
-Limitations. We predict the historical decision, not a right answer. Judges are not randomly assigned, so the borough and judge effects are predictive, not causal. The bail law changed in 2022 and 2023, inside our window. Six criminal-record counts have an undocumented reference date; without them the AUC falls to 0.90, but the rankings do not change. Next steps: confirm the record timing with the court's research division, try in-model fairness methods, and look at bail amounts and at failure to appear, which is the stated purpose of the law.
+Two limits. We predict the historical decision, not a right answer, and the borough and judge effects are predictive, not causal. And the bail law changed in 2022 and 2023, inside our window. Next, we would try in-model fairness methods, and look at bail amounts and at failure to appear, which is what the law actually cares about.
 
-Thank you. We are happy to take questions. The code, the frozen specification and every number are in the repository; the appendix has the model card, the responsible-AI checklist, the leakage check, the sample flow, the calibration plot and the residuals by borough and judge.
+Thank you. We are happy to take questions.
 
 ---
 
@@ -126,6 +126,8 @@ Thank you. We are happy to take questions. The code, the frozen specification an
 **为什么不用简单模型？（Yanqi 答）** 逻辑回归更好解释，2024 年只差 0.012（0.925 vs 0.937）。选 XGBoost 是事先定的规则：2023 年 AUC 最高的胜出，看结果后不改规则。逻辑回归一直留着做对照，主要结论两个模型都成立（区、法官的增量都约 +0.003）。如果法院真要用，简单模型也是合理选择。
 
 > "Logistic regression is easier to explain and only 0.012 behind on 2024. We fixed the rule before looking: best 2023 AUC wins. We kept logistic as a check, and the main findings hold in both. For real court use, the simpler model would be a fair choice."
+
+**前科字段的时点问题（Yiling 答）**：六个前科/待决计数，数据字典没写清是截至哪天统计的。去掉它们，AUC 从 0.935 降到 0.900，但模型之间的排名不变，结论不受影响。
 
 ## 排练清单（12/1）
 
