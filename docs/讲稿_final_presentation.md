@@ -1,6 +1,6 @@
 # 期末汇报讲稿（英文，每人约 3 分钟）
 
-更新 2026-11-30 深夜。对应 `slides/Group5_Final_Presentation.pptx`（NU Slashes 模板，封面 + 13 页正文 + 7 页附录 = 21 页）。每页备注开头 "SCRIPT:" 是同一段讲稿，后面是事实和数据来源。
+更新 2026-12-02（第 3 页按 Shuyi 修改版，第 11 页加了规则对照）。对应 `slides/Group5_Final_Presentation.pptx`（NU Slashes 模板，封面 + 13 页正文 + 7 页附录 = 21 页）。每页备注开头 "SCRIPT:" 是同一段讲稿，后面是事实和数据来源。
 
 **顺序**：Shuyi → Xinhui → Yanqi → Yixuan → Yiling。按字数每人 2.8–3.2 分钟。
 
@@ -10,12 +10,12 @@
 
 | 讲 | 页 | 词数 | 估时 @130 wpm |
 |---|---|---|---|
-| A · Shuyi | 1–4 | 382 | 2.9 分钟 |
+| A · Shuyi | 1–4 | 397 | 3.1 分钟 |
 | B · Xinhui | 5–7 | 362 | 2.8 分钟 |
 | C · Yanqi | 8–10 | 405 | 3.1 分钟 |
-| D · Yixuan | 11–12 | 418 | 3.2 分钟 |
+| D · Yixuan | 11–12 | 446 | 3.4 分钟 |
 | E · Yiling | 13–14 + Q&A | 418 | 3.2 分钟 |
-| 合计 | | 1985 | 15.3 分钟（留 2.7 分钟余量） |
+| 合计 | | 2028 | 15.6 分钟（留 2.4 分钟余量） |
 
 ---
 
@@ -29,11 +29,11 @@ Good afternoon, we are Group 5. Our project is about one decision in the New Yor
 
 Our roles are on the slide. Each of us owned one stage of the pipeline. We worked in one repository, one branch each, and every pull request was reviewed by a teammate before it was merged. We used AI tools for coding and checking; every number you will see comes from our own code.
 
-### 第 3 政策问题：Mr. Gru 与四步（187 词）
+### 第 3 政策问题：Mr. Gru 与四步（202 词）
 
 Let me start with a person. Mr. Gru is not real; he is a composite built from common values in our data. Arrested in Queens, thirty years old, charged with weapon possession, a class C violent felony. No prior record, no open case. Tomorrow he stands in front of a judge, and his public defender, Maya, wants to know tonight: will the judge set bail? Over seventeen hundred real 2024 cases look like him; about half had bail set. That decision is what we predict.
 
-What happens to him. Step one: after an arrest the police must bring you to court without unnecessary delay; in New York City, within twenty-four hours. Step two, the arraignment: the judge picks one of four options: release, release with conditions, bail, or remand, which means jail. Step three, the rule: since the 2020 reform, bail or jail is only allowed for a list of qualifying offenses. Mr. Gru's charge is on the list, so the judge has a real choice. Step four, the stakes: on New York City data, pretrial detention raises felony convictions by thirteen points. We predict step two.
+What happens to him. Step one: after a warrantless arrest, the police must bring you to court without unnecessary delay. In New York City, a delay beyond twenty-four hours is presumed unnecessary. Step two, the arraignment: the judge picks one of four options: release, release with conditions, bail, or remand, which means jail. Step three, the rule: since the 2020 reform, bail or jail is only allowed for a list of qualifying offenses. Mr. Gru's charge is on the list, so the judge has a real choice. Step four, the stakes: an earlier New York City study estimated that pretrial detention increased the likelihood of conviction by thirteen percentage points for felony defendants. We predict step two.
 
 ### 第 4 谁会用 + 研究问题（92 词）
 
@@ -79,9 +79,9 @@ Permutation importance on the 2024 test: shuffle one group of inputs and see how
 
 ## Speaker D · Yixuan（第 11–12 页）
 
-### 第 11 Mr. Gru：改案情、换法庭（180 词）
+### 第 11 Mr. Gru：改案情、换法庭（208 词）
 
-Thank you. Back to Mr. Gru. For his file as filed, the case-only model says fifty-eight percent. Now we change one thing at a time. Add one prior misdemeanor: seventy-one percent, twelve points more. Add one pending case: seventy-eight. Both: eighty-four. If he had been given an appearance ticket instead of a custody arrest, twelve percent. So the file itself already tells Maya: prepare for bail.
+Thank you. Back to Mr. Gru. The grey bars are the charge-only rule: it gives every violent felony of his class the same score, sixty-one percent, whatever else is in the file. The orange bars are our model. For his file as filed, fifty-eight percent. Add one prior misdemeanor: seventy-one. Add one pending case: seventy-eight. Both: eighty-four. An appearance ticket instead of a custody arrest: twelve. The rule cannot tell these people apart; the model can. That is what the extra AUC buys: the file itself already tells Maya whether to prepare for bail.
 
 Now keep the file and change the courtroom, with the full model. Queens, with a judge the model has not seen: sixty-three percent. Manhattan sixty-two, Brooklyn fifty-seven, the Bronx sixty. The borough moves the odds by a few points. But across the judges within Queens, the same file ranges from thirty-five to ninety percent. Staten Island has only five judges, so ignore that row. You may ask how this squares with the judge adding only 0.003 to the AUC. On average the judge effect is small because most cases are misdemeanors, where judges agree. In felony cases like this one, it is large. For Maya: prepare. For oversight: that spread is what to review.
 
@@ -118,7 +118,7 @@ Thank you. We are happy to take questions. The code, the frozen specification an
 
 - 第 3 页：Mr. Gru 开场一句 "a composite, not a real person"（讲稿里有）。"1,745 real cases, 49%" 是 2024 测试跑完之后算的描述统计，测试前没看过 2024。
 - 第 5 页：Arnold, Dobbie & Yang 用的是迈阿密和费城，不是纽约；Kleinberg 预测的是 failure to appear 和法官决定。
-- 第 11 页：Staten Island 只有 5 个法官，口头说一句或跳过那行（讲稿里有）。有人会问"法官只加 0.003，怎么又能动 50 个点"——平均小是因为大多数案子是轻罪、法官意见一致；重罪里差异大（第 10 页分层 AUC 是证据）。
+- 第 11 页：灰色柱是只看指控的规则（C 级暴力重罪 61%，六行都一样），橙色是模型——这页说明了模型比规则多出来的 AUC 在现实里意味着什么。Staten Island 只有 5 个法官，口头说一句或跳过那行（讲稿里有）。有人会问"法官只加 0.003，怎么又能动 50 个点"——平均小是因为大多数案子是轻罪、法官意见一致；重罪里差异大（第 10 页分层 AUC 是证据）。
 - 第 12 页：页面只放标记率比 1.44 vs 法官 1.24；FPR 比 1.45 在备注里，别两个数混着说。
 
 ## 排练清单（12/1）
