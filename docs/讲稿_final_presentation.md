@@ -12,10 +12,10 @@
 |---|---|---|---|
 | A · Shuyi | 1–4 | 397 | 3.1 分钟 |
 | B · Xinhui | 5–7 | 362 | 2.8 分钟 |
-| C · Yanqi | 8–10 | 405 | 3.1 分钟 |
+| C · Yanqi | 8–10 | 462 | 3.6 分钟 |
 | D · Yixuan | 11–12 | 446 | 3.4 分钟 |
 | E · Yiling | 13–14 + Q&A | 418 | 3.2 分钟 |
-| 合计 | | 2028 | 15.6 分钟（留 2.4 分钟余量） |
+| 合计 | | 2085 | 16.0 分钟（留 2.0 分钟余量） |
 
 ---
 
@@ -65,9 +65,9 @@ Thank you. Our pipeline, left to right: data, three nested feature sets, tune, c
 
 Three guards against leakage: preprocessing is refit inside every fold; judge codes come from the fitting years only, later judges are coded as unseen; and 2024 was scored once from a frozen specification. Every score in this deck says which year it comes from.
 
-### 第 9 模型比较 + 增量（148 词）
+### 第 9 模型比较 + 增量（205 词）
 
-Five models and the rule, all with the full feature set. The rule alone reaches an AUC of 0.85 on 2023. Every model beats it. Logistic regression, LASSO, the tree and the random forest all land around 0.92 on 2023. XGBoost is best on the training folds and best on 2023, at 0.935, so we chose it. On the 2024 test it scored 0.937, the same as on 2023: no drop on an unseen year.
+Five models and the rule, all with the full feature set. The rule alone reaches an AUC of 0.85 on 2023. Every model beats it. Logistic regression, LASSO, the tree and the random forest all land around 0.92 on 2023. XGBoost is best on the training folds and best on 2023, at 0.935, so we chose it. On the 2024 test it scored 0.937, the same as on 2023: no drop on an unseen year. Why not the simpler model? Logistic regression is easier to explain, and it is only 0.012 behind on 2024. We fixed the rule before looking: best 2023 AUC wins. But we kept logistic as a check, and our main findings hold in both. If a court actually used this, the simpler model would be a fair choice.
 
 What do the borough and the judge add? With the case alone, the 2024 AUC is 0.930. Adding the borough gives 0.934, adding the judge gives 0.937. Those gains are real, the confidence intervals exclude zero, but they are small. The interesting part is where they come from. Within violent felonies, where the judge actually has discretion, the gain is 0.023, three times larger. The courtroom matters most where the judge really decides.
 
@@ -120,6 +120,8 @@ Thank you. We are happy to take questions. The code, the frozen specification an
 - 第 5 页：Arnold, Dobbie & Yang 用的是迈阿密和费城，不是纽约；Kleinberg 预测的是 failure to appear 和法官决定。
 - 第 11 页：灰色柱是只看指控的规则（C 级暴力重罪 61%，六行都一样），橙色是模型——这页说明了模型比规则多出来的 AUC 在现实里意味着什么。Staten Island 只有 5 个法官，口头说一句或跳过那行（讲稿里有）。有人会问"法官只加 0.003，怎么又能动 50 个点"——平均小是因为大多数案子是轻罪、法官意见一致；重罪里差异大（第 10 页分层 AUC 是证据）。
 - 第 12 页：页面只放标记率比 1.44 vs 法官 1.24；FPR 比 1.45 在备注里，别两个数混着说。
+
+- 第 9 页：主动讲为什么不用简单模型——逻辑回归更好解释、2024 只差 0.012；选 XGBoost 是事先定的规则（2023 AUC 最高）；逻辑回归一直作为对照，主要结论两个模型都成立；如果法院真要用，简单模型也是合理选择。
 
 ## 排练清单（12/1）
 
