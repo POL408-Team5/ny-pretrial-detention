@@ -8,7 +8,7 @@
 
 ---
 
-## 第 13 页 · A group threshold equalises errors — at a cost
+## 第 13 页 · A separate threshold evens out errors but misses more
 
 页面：上面一张表（黑人 0.351 / 黑人 0.488 / 白人 0.351），两行关键词，底部橙框 "Fewer false alarms means more missed warnings. The court has to decide which matters more."
 

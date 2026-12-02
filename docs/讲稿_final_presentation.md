@@ -11,11 +11,11 @@
 | 讲 | 页 | 词数 | 估时 @130 wpm |
 |---|---|---|---|
 | A · Shuyi | 1–4 | 397 | 3.1 分钟 |
-| B · Xinhui | 5–7 | 362 | 2.8 分钟 |
+| B · Xinhui | 5–7 | 413 | 3.2 分钟 |
 | C · Yanqi | 8–10 | 405 | 3.1 分钟 |
 | D · Yixuan | 11–12 | 446 | 3.4 分钟 |
 | E · Yiling | 13–14 + Q&A | 459 | 3.5 分钟 |
-| 合计 | | 2069 | 15.9 分钟（留 2.1 分钟余量） |
+| 合计 | | 2120 | 16.3 分钟（留 1.7 分钟余量） |
 
 ---
 
@@ -41,23 +41,26 @@ Who would use such a prediction? Not the judge; a judge does not need a forecast
 
 ## Speaker B · Xinhui（第 5–7 页）
 
-### 第 5 文献（100 词）
+### 第 5 文献（128 词）
 
-Thank you. Three studies frame our work. Leslie and Pope, on about a million New York City cases, showed what detention costs: thirteen points more conviction for felony defendants. Kleinberg and coauthors studied New York City before the reform; they predicted failure to appear and the judges' release decisions, and showed those decisions are predictable. Arnold, Dobbie and Yang, in Miami and Philadelphia with random judge assignment, found bias against Black defendants. All three use pre-2019 data and ask what detention does. We use the years after the reform and ask how the decision is made: how consistent, how fair.
+Thanks. Three studies on this slide shaped our project.
+The first one you've already heard about. It looked at about a million New York City cases, and found that for felony defendants, being held before trial raised the chance of conviction by 13 points.
+The second is the closest to us. It‘s also New York City, but before the reform, and it found that judges’ release decisions are pretty predictable.
+The third, from Miami and Philadelphia, found bias against Black defendants. That‘s why we check our errors by race later on.
+But all three use data from before 2019, and they ask what detention does to people. We use the years after the reform, and ask how the decision gets made: how consistent it is, and how fair.
 
-### 第 6 数据（153 词）
+### 第 6 数据（159 词）
 
-Our data is the New York court system's public Pretrial Release Data for the five boroughs. One row is one person at one arraignment: about four hundred and fifty thousand cases, 2021 to 2024. We split by year, not at random: 2021 and 2022 to train, 2023 to choose the model, 2024 to test, once. We predict whether the judge set bail or remanded: about thirteen percent of cases.
+Our data is public. It‘s the New York court system’s Pretrial Release Data for New York City. Each row is one person at one arraignment, about 450,000 cases from 2021 to 2024.
+We split by year, not at random: 2021 and 2022 to train, 2023 to pick the model, and 2024 as the test, which we ran only once. We predict one thing: did the judge set bail or remand, meaning jail? That's about 13% of cases.
+The model sees 3 sets of inputs, each building on the last. First the case: the charge, the record, pending cases, probation or parole, how the person was arrested, and age. Then the borough. Then the judge, as an anonymous code.
+And here's what it never sees. Race, ethnicity and gender are not inputs; we only use them afterwards to check the errors. And nothing decided at or after the arraignment, like the bail amount, because that would give away the answer.
 
-The model sees three nested sets of inputs. First the case: the charge, the criminal record, pending cases, probation or parole status, how the person was arrested, and age. Then the borough. Then an anonymous judge code. What it never sees: race, ethnicity and gender, which we use only afterwards to audit the errors. And nothing decided at or after the arraignment, such as the bail amount, because that would leak the answer. Only what is known when the judge looks at the file.
+### 第 7 EDA：一表一图（126 词）
 
-### 第 7 EDA：一表一图（109 词）
-
-A first look at the training years. Felony charge, no prior violent felony: bail or remand in thirty-three percent of cases. With a prior violent felony: fifty-one. Misdemeanors: two and five percent. Charge and record alone move the rate from two percent to over fifty. These are the strongest signals in the data.
-
-Now the judges. Each bar is one anonymous judge with at least a hundred cases. On felonies, judges range from twenty-nine to forty-seven percent; on misdemeanors, from one to five. Same severity, a twenty-point spread. Is that the cases, or the judge? That is what the model is for. Yanqi will show how we built it.
-
-## Speaker C · Yanqi（第 8–10 页）
+Here's a first look at the training years. In the table: a felony with no prior violent felony gets bail or remand about a third of the time. Add a prior violent felony, and it’s 51%. For misdemeanors, it's just 2-5%. The charge and the record alone take us from 2% to over 50%.
+Now the charts. Each bar is one anonymous judge with at least 100 cases. For felonies, leaving out the extremes, most judges fall between 29 and 47%. That's almost a 20-point gap, for cases of the same severity.
+So is that because judges get different cases, or because they decide differently? The raw numbers can't tell us. That's what the model is for, and Yanqi will show you how we built it.
 
 ### 第 8 ML pipeline（126 词）
 
