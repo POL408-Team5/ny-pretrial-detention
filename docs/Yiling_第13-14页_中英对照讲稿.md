@@ -55,9 +55,9 @@
 
 ---
 
-## 第 14 页 · Bail follows the case; the rest is where to look
+## 第 14 页 · Bail decisions mostly follow the case, but not all of them
 
-页面：两个对话框（Maya、法院研究办公室），左边四条结论，右边局限和下一步。
+页面：两个对话框（Maya、法院研究办公室），左边四条结论，右边 Limitations 和 Next steps 分开两块。
 
 ### ① 回到两个用户
 
