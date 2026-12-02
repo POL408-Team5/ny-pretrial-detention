@@ -11,11 +11,11 @@
 | 讲 | 页 | 词数 | 估时 @130 wpm |
 |---|---|---|---|
 | A · Shuyi | 1–4 | 397 | 3.1 分钟 |
-| B · Xinhui | 5–7 | 413 | 3.2 分钟 |
+| B · Xinhui | 5–7 | 467 | 3.6 分钟 |
 | C · Yanqi | 8–10 | 405 | 3.1 分钟 |
-| D · Yixuan | 11–12 | 446 | 3.4 分钟 |
-| E · Yiling | 13–14 + Q&A | 492 | 3.8 分钟 |
-| 合计 | | 2153 | 16.6 分钟（留 1.4 分钟余量） |
+| D · Yixuan | 11–12 | 425 | 3.3 分钟 |
+| E · Yiling | 13–14 + Q&A | 499 | 3.8 分钟 |
+| 合计 | | 2193 | 16.9 分钟（留 1.1 分钟余量） |
 
 ---
 
@@ -41,26 +41,29 @@ Who would use such a prediction? Not the judge; a judge does not need a forecast
 
 ## Speaker B · Xinhui（第 5–7 页）
 
-### 第 5 文献（128 词）
+### 第 5 文献（112 词）
 
-Thanks. Three studies on this slide shaped our project.
-The first one you've already heard about. It looked at about a million New York City cases, and found that for felony defendants, being held before trial raised the chance of conviction by 13 points.
-The second is the closest to us. It‘s also New York City, but before the reform, and it found that judges’ release decisions are pretty predictable.
-The third, from Miami and Philadelphia, found bias against Black defendants. That‘s why we check our errors by race later on.
-But all three use data from before 2020, and they ask what detention does to people. We use the years after the reform, and ask how the decision gets made: how consistent it is, and how fair.
+Thanks. Three studies shaped our project. The first you've already heard about: about a million New York City cases, where pretrial detention raised felony defendants' chance of conviction by thirteen points. The second is the closest to us: also New York City, but before the reform, and it found that judges' release decisions are quite predictable. The third, from Miami and Philadelphia, found bias against Black defendants; that's why we audit our errors by race later on.
 
-### 第 6 数据（159 词）
+But all three use data from before 2020, and they ask what detention does. We use the years after the reform, and ask how the decision gets made: how consistent it is, and how fair.
 
-Our data is public. It‘s the New York court system’s Pretrial Release Data for New York City. Each row is one person at one arraignment, about 450,000 cases from 2021 to 2024.
-We split by year, not at random: 2021 and 2022 to train, 2023 to pick the model, and 2024 as the test, which we ran only once. We predict one thing: did the judge set bail or remand, meaning jail? That's about 13% of cases.
-The model sees 3 sets of inputs, each building on the last. First the case: the charge, the record, pending cases, probation or parole, how the person was arrested, and age. Then the borough. Then the judge, as an anonymous code.
-And here's what it never sees. Race, ethnicity and gender are not inputs; we only use them afterwards to check the errors. And nothing decided at or after the arraignment, like the bail amount, because that would give away the answer.
+### 第 6 数据（137 词）
 
-### 第 7 EDA：一表一图（126 词）
+Our data is public: the New York court system's Pretrial Release Data, covering the five boroughs of New York City from 2021 to 2024. Each row is one person at one arraignment, about four hundred and fifty thousand cases in total. We predict one thing: did the judge set bail or remand, meaning jail. How the four years are split for training and testing, that's Yanqi's part.
 
-Here's a first look at the training years. In the table: a felony with no prior violent felony gets bail or remand about a third of the time. Add a prior violent felony, and it’s 51%. For misdemeanors, it's just 2-5%. The charge and the record alone take us from 2% to over 50%.
-Now the charts. Each bar is one anonymous judge with at least 100 cases. For felonies, leaving out the extremes, most judges fall between 29 and 47%. That's almost a 20-point gap, for cases of the same severity.
-So is that because judges get different cases, or because they decide differently? The raw numbers can't tell us. That's what the model is for, and Yanqi will show you how we built it.
+The model sees three nested sets of inputs. First the case: the charge, the record, pending cases, probation or parole, arrest type, and age. Then the borough. Then the judge, as an anonymous code. And it never sees race, ethnicity or gender; those we only use afterwards, to audit the errors. And nothing decided at or after the arraignment, like the bail amount, because that would give away the answer.
+
+### 第 7 EDA：一表一图（218 词）
+
+Before any modeling, we explored the data, and only the training years, 2021 and 2022; the validation and test years stayed unseen.
+
+We did three checks. First, the target and the inputs. Bail or remand happens in about thirteen percent of cases, so the data is imbalanced; that's why we use AUC later, not accuracy. Most fields are complete. The one percent of cases with no criminal-record match we keep and flag, rather than treating them as having no record.
+
+Second, the strongest signals, in the table. A felony with no prior violent felony: thirty-three percent. With one: fifty-one. Misdemeanors: just two to five percent, because the law barely allows bail there. So the charge and the record alone take you from two percent to over fifty.
+
+Third, the judges, in the charts. Each bar is one anonymous judge with at least a hundred cases. On felonies, most judges fall between twenty-nine and forty-seven percent: nearly a twenty-point spread, at the same severity. And we checked that this isn't just a caseload artifact: shuffling outcomes across judges a thousand times, with caseloads held fixed, produces only about half that spread.
+
+So: is it the cases, or the judge? Raw rates can't tell us. That's what the model is for, and Yanqi will show you how we built it.
 
 ### 第 8 ML pipeline（126 词）
 
@@ -84,15 +87,15 @@ Permutation importance on the 2024 test: shuffle one group of inputs and see how
 
 ### 第 11 Mr. Gru：改案情、换法庭（208 词）
 
-Thank you. Back to Mr. Gru. The grey bars are the charge-only rule: it gives every violent felony of his class the same score, sixty-one percent, whatever else is in the file. The orange bars are our model. For his file as filed, fifty-eight percent. Add one prior misdemeanor: seventy-one. Add one pending case: seventy-eight. Both: eighty-four. An appearance ticket instead of a custody arrest: twelve. The rule cannot tell these people apart; the model can. That is what the extra AUC buys: the file itself already tells Maya whether to prepare for bail.
+Thank you. Back to Mr. Gru. The grey bars are the charge-only rule: it gives every violent felony of his class the same score, sixty-one percent, whatever else is in the file. The orange bars are our model. For his file as filed, fifty-nine percent. Add one prior misdemeanor: seventy-one. Add one pending case: seventy-eight. Both: eighty-four. An appearance ticket instead of a custody arrest: twelve. The rule cannot tell these people apart; the model can. That is what the extra AUC buys: the file itself already tells Maya whether to prepare for bail.
 
 Now keep the file and change the courtroom, with the full model. Queens, with a judge the model has not seen: sixty-three percent. Manhattan sixty-two, Brooklyn fifty-seven, the Bronx sixty. The borough moves the odds by a few points. But across the judges within Queens, the same file ranges from thirty-five to ninety percent. Staten Island has only five judges, so ignore that row. You may ask how this squares with the judge adding only 0.003 to the AUC. On average the judge effect is small because most cases are misdemeanors, where judges agree. In felony cases like this one, it is large. For Maya: prepare. For oversight: that spread is what to review.
 
-### 第 12 分种族误差 + 差距来源（238 词）
+### 第 12 分种族误差 + 差距来源（217 词）
 
 Race is not an input to the model, but we audit the errors by race, following the disparity analysis from class: define the groups, compute each group's rates, compare, find the source, consider an adjustment. This is the 2024 test at one common threshold. The flag rate is how often the model says bail: fourteen percent for Black defendants, ten for White. The false alarm rate, released by the judge but flagged by the model, is six percent for Black defendants and four point two for White. The miss rate goes the other way: forty-three percent of White bail cases missed, versus thirty-three of Black. Precision is equal. So: more false alarms for Black defendants, more misses for White.
 
-Where does the gap come from? From the flag rate, the true positive rate and the false positive rate we can recover the judges' own bail rates in 2024, without reading the label. For Black defendants it is 13.2 percent, for White 10.7: a ratio of 1.24. But the model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. Yiling will show what can be done about it.
+Where does the gap come from? In 2024 the judges set bail for 13.2 percent of Black defendants and 10.7 percent of White: 1.24 times as often. The model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. Yiling will show what can be done about it.
 
 ## Speaker E · Yiling（第 13–14 + Q&A 页）
 
