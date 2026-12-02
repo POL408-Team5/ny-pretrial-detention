@@ -8,7 +8,7 @@
 
 **发音**：**bail**（不是 bell）、**defendants**（被告，不是 defenders）、Bronx、Maya、lawyer is not warned、errors、decisions。
 
-**如果超时，先删这两句**：第 14 页 "Judges are similar. About half of them are clearly different from what we'd expect." 和 "That makes sense, because the law ties bail to the charge."
+**如果超时，先删这两句**：第 14 页 "As for the judges, they show the same pattern. About half of them are clearly different from what their cases predict." 和 "That makes sense, because the law ties bail to the charge."
 
 ---
 
@@ -54,15 +54,15 @@
 
 *解释*：60%：全特征模型，皇后区、没见过的法官为 63%，只看案情为 58%，说"大约 60%"即可。
 
-> **EN** Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. Judges are similar. About half of them are clearly different from what we'd expect.
+> **EN** Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. As for the judges, they show the same pattern. About half of them are clearly different from what their cases predict.
 >
-> **中** 第二个是法院研究办公室。案情差不多的案子，皇后区设保释的比例比我们预期的高大约 4 个点，布朗克斯低大约 2 个点。法官也类似，大约一半的法官和预期有明显差别。
+> **中** 第二个是法院研究办公室。案情差不多的案子，皇后区设保释的比例比我们预期的高大约 4 个点，布朗克斯低大约 2 个点。法官也是这样，大约一半的法官和按案情预测的有明显差别。
 
 *解释*："比我们预期的" = 比只看案情的模型预测的。皇后区实际 15.1%、预期 10.7%（+4.4）；布朗克斯 10.3% vs 12.3%（−2.0）。119 位法官中，32% 显著偏高，19% 显著偏低。
 
-> **EN** That doesn't prove those judges are too harsh. Some judges may get tougher cases, in ways our data can't see. But it shows the office where to look first.
+> **EN** That could be because some judges get tougher cases, in ways our data can't see. But the office can check those judges first.
 >
-> **中** 这不能证明那些法官判得太严。有的法官可能分到的案子更重，只是我们的数据看不出来。但它能告诉法院先去哪里看。
+> **中** 这可能是因为有的法官分到的案子更重，只是我们的数据看不出来。但研究办公室可以先去查这些法官。
 
 *解释*：法官不是随机分配的，所以不能说是法官造成的。复查的是：案情相似、结果和预期差得多的那些案子。
 

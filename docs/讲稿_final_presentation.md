@@ -115,9 +115,9 @@ To conclude, let's go back to our two users.
 
 First, Maya, the night before the hearing. Mr. Gru's file points to bail, about 60%. So tonight, she calls the bail fund.
 
-Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. Judges are similar. About half of them are clearly different from what we'd expect.
+Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. As for the judges, they show the same pattern. About half of them are clearly different from what their cases predict.
 
-That doesn't prove those judges are too harsh. Some judges may get tougher cases, in ways our data can't see. But it shows the office where to look first.
+That could be because some judges get tougher cases, in ways our data can't see. But the office can check those judges first.
 
 So, four main findings.
 
