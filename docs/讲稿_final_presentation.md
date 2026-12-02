@@ -114,7 +114,7 @@ First, Maya, the night before the hearing. Mr. Gru's file points to bail, about 
 
 Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. Judges are similar. About half of them are clearly different from what we'd expect.
 
-There could be good reasons for this. Judges get different kinds of cases. But it shows the office where to look first.
+That doesn't prove those judges are too harsh. Some judges may get tougher cases, in ways our data can't see. But it shows the office where to look first.
 
 So, four main findings.
 

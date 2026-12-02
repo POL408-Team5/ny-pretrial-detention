@@ -60,9 +60,9 @@
 
 *解释*："比我们预期的" = 比只看案情的模型预测的。皇后区实际 15.1%、预期 10.7%（+4.4）；布朗克斯 10.3% vs 12.3%（−2.0）。119 位法官中，32% 显著偏高，19% 显著偏低。
 
-> **EN** There could be good reasons for this. Judges get different kinds of cases. But it shows the office where to look first.
+> **EN** That doesn't prove those judges are too harsh. Some judges may get tougher cases, in ways our data can't see. But it shows the office where to look first.
 >
-> **中** 这可能有合理的原因，因为法官审的案子类型不一样。但它能告诉法院先去看哪里。
+> **中** 这不能证明那些法官判得太严。有的法官可能分到的案子更重，只是我们的数据看不出来。但它能告诉法院先去哪里看。
 
 *解释*：法官不是随机分配的，所以不能说是法官造成的。复查的是：案情相似、结果和预期差得多的那些案子。
 
