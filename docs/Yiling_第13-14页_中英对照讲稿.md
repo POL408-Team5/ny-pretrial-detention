@@ -1,109 +1,118 @@
-# Yiling · 第 13–14 页讲稿（中英对照）
+# Yiling · 第 13–14 页讲稿（中英对照，口语版）
 
-接在 Yixuan 第 12 页之后，讲完转入问答。约 3.5 分钟（459 词）。
+更新 2026-12-02 下午：按口语习惯改成短句，去掉了"X, not Y"这类对比句式。接在 Yixuan 第 12 页之后，讲完转入问答。约 492 词。短句说得比长句快，实际大约 3.4 分钟，排练时计一下时。
 
 **一句话主线**：误差可以拉平，但会让另一部分人得不到提醒，选哪个要由法院决定 → 保释决定大部分跟着案情走，剩下的部分就是律师要准备、法院要复查的地方。
 
-上台前只记这几个数：**0.351 → 0.488；误报 6% → 3.8%；召回 0.67 → 0.56；每 1,000 人少错标 19、多漏 15；Queens +4、Bronx −2；约一半法官；0.93；三分之一。**
+**上台前只记这几个数**：0.351 → 0.488；误报 6% → 3.8%；召回 0.56；每 1,000 人少错标 19、多漏 15；Queens +4、Bronx −2；约一半法官；**0.93**；三分之一。
+
+**发音**：**bail**（不是 bell）、**defendants**（被告，不是 defenders）、Bronx、Maya、lawyer is not warned、errors、decisions。
+
+**如果超时，先删这两句**：第 14 页 "Judges are similar. About half of them are clearly different from what we'd expect." 和 "That makes sense, because the law ties bail to the charge."
 
 ---
 
 ## 第 13 页 · A separate threshold evens out errors but misses more
 
-页面：上面一张表（黑人 0.351 / 黑人 0.488 / 白人 0.351），两行关键词，底部橙框 "Fewer false alarms means more missed warnings. The court has to decide which matters more."
-
-### ① 承上
-
-> **EN** Thank you. So Yixuan showed that the model flags Black defendants more often, because the decisions it learned from did. Can we correct that?
+> **EN** As Yixuan showed, the model flags Black defendants more often, because it learned from past decisions. So how can we close that gap? From class, there are three places to act: before, in, and after the model.
 >
-> **中** 谢谢。刚才 Yixuan 讲到，模型对黑人被告的标记更多，因为它学习的那些决定本身就是这样。那我们能不能纠正？
+> **中** 正如 Yixuan 讲的，模型对黑人被告标记得更多，因为它是从过去的决定里学的。那怎么缩小这个差距？课上讲过，可以在三个地方动手：模型之前、模型之中、模型之后。
 
-**解释**：先把 Yixuan 的结论用一句话复述，听众就知道这页要回答什么。
+*解释*：承上：先用一句话复述 Yixuan 的结论。
 
-### ② 三个可以动手的地方
-
-> **EN** From class, there are three places to act: before, in, and after the model. Before: race is not an input, and the gap does not come from the borough or judge. In the model: reweighting or fairness constraints, which we list as next steps. After the model, which we tried: a separate threshold for each group.
+> **EN** Before the model: race is already not an input. And we checked that the gap does not come from the borough or the judge. In the model: reweighting or fairness constraints. That is our next step. After the model is what we tried: a different threshold for each group.
 >
-> **中** 课上讲过，可以在三个地方动手：模型之前、模型之中、模型之后。模型之前：种族本来就不是输入，差距也不是从区或法官那里来的。模型之中：重新加权或加公平约束，我们列为下一步。模型之后，也就是我们试的：给每个组设不同的阈值。
+> **中** 模型之前：种族本来就不是输入。我们也检查过，差距不是从区或法官来的。模型之中：重新加权，或者加公平约束，这是我们的下一步。模型之后，就是我们试的：给每个组设不同的阈值。
 
-**解释**：这是 Week 8 课件 "What can we do about a gap?" 的框架，老师会认得。"差距不是从区或法官来的"依据是：只用案情的模型，黑人和白人的误报率差距一样存在（0.065 vs 0.042）。
+*解释*："差距不是从区或法官来的"：只用案情的模型，黑人和白人的误报率差距一样存在（0.065 vs 0.042）。重新加权、公平约束是 Week 8 课件里"模型之中"的方法。
 
-### ③ 怎么做、效果如何（手指表格）
-
-> **EN** Everyone started with the same cut-off, 0.351. On 2023 data we found a higher cut-off for Black defendants, 0.488, and applied it unchanged to 2024. False alarms for Black defendants drop from six percent to 3.8, and recall from 0.67 to 0.56. Both now match the White group.
+> **EN** The threshold is the cut-off. Above it, the model says "bail". At the start, everyone uses the same cut-off, 0.351. But the model gives Black defendants higher scores on average, because of the past decisions. So we raised the cut-off for Black defendants to 0.488. Then false alarms drop from 6% to 3.8%. And recall goes to 0.56. Both now match the White group.
 >
-> **中** 一开始所有人都用同一条线 0.351。我们在 2023 年的数据上，给黑人被告找了一条更高的线 0.488，然后原样用在 2024 年。黑人被告的误报率从 6% 降到 3.8%，召回从 0.67 降到 0.56，两项现在都和白人组一样了。
+> **中** 阈值就是一条分界线，模型给的概率超过它，就算模型说"会设保释"。一开始所有人都用同一条线 0.351。但模型给黑人被告的分数整体更高，因为过去的决定就是这样。所以我们把黑人被告的线提高到 0.488。这样误报从 6% 降到 3.8%，召回变成 0.56，两项都和白人组一样了。
 
-**解释**：
-- **阈值是什么**：模型给每个人一个概率，要和法官"设 / 不设"比，就要划一条线，超过这条线算模型说"会设保释"。
-- **0.351 怎么来**：在 2023 年上，让"模型说会设的人数" = "法官实际设了的人数"（约 12.8%），按分数排序取那个位置。测试前就冻结了。
-- **0.488 怎么来**：只用 2023 年，从 0.050 起每次加 0.001，找到第一条让黑人误报率不高于白人误报率的线。2024 年不再找。这是测试之后做的"假如"演示，不替换主结果。
-- **为什么要给黑人单独抬高**：模型给黑人被告的分数整体偏高（它学的是法官的历史决定，法官对黑人被告设保释的比例本来就更高：13.2% vs 10.7%），所以同一条线下，被法官放了的黑人被告更容易越过线，被错标。
+*解释*：0.351：在 2023 年上让模型标记的人数 = 法官实际设保释的人数（约 12.8%），测试前冻结。0.488：只用 2023 年，找第一条让黑人误报率不高于白人的线，2024 年原样使用；是测试后做的"假如"演示。
 
-### ④ 代价
-
-> **EN** But look at what that means in practice. Out of every thousand Black defendants, about nineteen fewer people are wrongly flagged, and about fifteen more people who did get bail are missed, so their lawyer is not warned. You cannot have both. And setting different cut-offs by race is legally contested in a court. So the court has to decide which error matters more.
+> **EN** But this has a cost. Out of every thousand Black defendants, about 19 fewer people are wrongly flagged. But about 15 more people who did get bail are missed, so their lawyer is not warned. And setting different cut-offs by race is legally contested. So the court has to decide which error matters more.
 >
-> **中** 但看看这在实际中意味着什么：每 1,000 个黑人被告里，被错标的人少了大约 19 个，但真被设了保释、模型却没提醒的人多了大约 15 个，他们的律师就没有提前准备。两者不能兼得。而且在法院里按种族设不同的阈值，法律上是有争议的。所以哪种错误更要紧，要由法院来决定。
+> **中** 但这是有代价的。每 1,000 个黑人被告里，被错标的人少了大约 19 个，但真被设了保释、却被漏掉的人多了大约 15 个，他们的律师就没有收到提醒。而且按种族设不同的分界线，在法律上有争议。所以哪种错误更要紧，要由法院来决定。
 
-**解释**：每 1,000 个黑人被告里，法官设保释约 132 人。
-- 用 0.351：抓对 89，误报 52
-- 用 0.488：抓对 74，误报 33
-- 误报少 19（52 − 33），漏报多 15（89 − 74）
-
-"召回少 11 个点"就是这 15 个人。对 Maya 来说，就是 15 个当事人她没提前准备。
+*解释*：每 1,000 个黑人被告（约 132 人被设保释）：0.351 下抓对 89、误报 52；0.488 下抓对 74、误报 33。误报少 19，漏报多 15，这 15 人就是"召回少 11 个点"。
 
 ---
 
 ## 第 14 页 · Bail decisions mostly follow the case, but not all of them
 
-页面：两个对话框（Maya、法院研究办公室），左边四条结论，右边 Limitations 和 Next steps 分开两块。
-
-### ① 回到两个用户
-
-> **EN** To conclude, back to our two users. Maya, the night before: Mr. Gru's file points to bail, around sixty percent, so tonight she lines up the bail fund and drafts a request for conditions.
+> **EN** To conclude, let's go back to our two users.
 >
-> **中** 最后回到我们的两个用户。Maya，开庭前一晚：Mr. Gru 的案卷显示大概率会被设保释，大约 60%，所以她今晚就去联系保释基金，准备附条件释放的申请。
+> **中** 最后，回到我们的两个用户。
 
-**解释**：呼应 Shuyi 开头的故事。60% 来自全特征模型（皇后区、没见过的法官 63%；只看案情 58%），说"大约 60%"即可。
+*解释*：呼应 Shuyi 开头的故事。
 
-> **EN** The court's research office, after the fact: for files that look alike, Queens sets bail about four points more often than the case alone would predict, and the Bronx about two points less. Around half of the judges also differ clearly from what their cases predict, about a third above and a fifth below. That does not mean those judges are wrong; judges are not randomly assigned. It tells the office where to start reviewing.
+> **EN** First, Maya, the night before the hearing. Mr. Gru's file points to bail, about 60%. So tonight, she calls the bail fund.
 >
-> **中** 法院研究办公室，事后来看：案卷差不多的案子，皇后区设保释的比例比只看案情预测的高大约 4 个点，布朗克斯低大约 2 个点。大约一半的法官也和他们案子的预期有明显差别，大约三分之一偏高、五分之一偏低。这不代表这些法官判错了，因为法官不是随机分配的。它告诉法院应该从哪里开始复查。
+> **中** 第一个是 Maya，开庭前一晚。Mr. Gru 的案卷显示大概率会设保释，大约 60%。所以她今晚就去联系保释基金。
 
-**解释**：
-- 做法：用只看案情的模型，算出每个区"按案情应该有多少人被设保释"，和实际比。皇后区实际 15.1%、预期 10.7%，差 +4.4；布朗克斯 10.3% vs 12.3%，差 −2.0。都有置信区间，不含 0。
-- 为什么用"只看案情"的模型：要问的是"案情一样时，区和法官带来多少差别"。如果模型里已经有区和法官，这部分差别就被吃掉了。
-- 法官：119 位有足够案子的法官，32% 显著偏高，19% 显著偏低。
-- **不要说"残差 residual"**，说"比按案情预期的高 / 低"。
-- 时间紧的话，"Around half of the judges..."这句可以删。
+*解释*：60%：全特征模型，皇后区、没见过的法官为 63%，只看案情为 58%，说"大约 60%"即可。
 
-### ② 四个发现
-
-> **EN** Four findings. Bail decisions mostly follow the case: AUC 0.93 on a year the model never saw, which fits a law that ties bail to the charge. The borough and the judge add little on average, more where the judge has discretion. About one in three bail decisions is not anticipated from the file: judgment, or facts the data does not hold. So this is a preparation and monitoring aid, not a decision tool. And the errors are unequal by race because the decisions were.
+> **EN** Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. Judges are similar. About half of them are clearly different from what we'd expect.
 >
-> **中** 四个发现。第一，保释决定大部分跟着案情走：只看案情，在模型没见过的一年上 AUC 是 0.93，这和法律把保释跟指控挂钩是一致的。第二，区和法官平均只加一点点，在法官有裁量权的地方加得更多。第三，大约三分之一的保释决定从案卷里预测不出来，那是法官的判断，或者数据里没有的信息，所以这只能帮助准备和监督，不能拿来做决定。第四，模型的误差在不同种族之间不一样，因为它学的那些决定本身就不一样。
+> **中** 第二个是法院研究办公室。案情差不多的案子，皇后区设保释的比例比我们预期的高大约 4 个点，布朗克斯低大约 2 个点。法官也类似，大约一半的法官和预期有明显差别。
 
-**解释**：
-- 0.93：2024 年只看案情 0.930，全特征 0.937。
-- "加一点点"：区 +0.004、法官 +0.003；暴力重罪里两者合计 +0.023。
-- "三分之一"：漏报率 37%，即实际被设保释的 16,344 人里，模型漏了 6,047 人。
-- 第四条是把第 12、13 页收个尾。
+*解释*："比我们预期的" = 比只看案情的模型预测的。皇后区实际 15.1%、预期 10.7%（+4.4）；布朗克斯 10.3% vs 12.3%（−2.0）。119 位法官中，32% 显著偏高，19% 显著偏低。
 
-### ③ 局限和下一步
-
-> **EN** Two limits. We predict the historical decision, not a right answer, and the borough and judge effects are predictive, not causal. And the bail law changed in 2022 and 2023, inside our window. Next, we would try in-model fairness methods, and look at bail amounts and at failure to appear, which is what the law actually cares about.
+> **EN** There could be good reasons for this. Judges get different kinds of cases. But it shows the office where to look first.
 >
-> **中** 两个局限。我们预测的是历史上的决定，不是正确答案；区和法官的效应是预测上的，不是因果。另外，保释法在 2022 和 2023 年改过，就在我们的数据期间里。下一步，我们想试模型内部的公平方法，再研究保释金额，以及释放后有没有按时出庭，这才是法律真正关心的。
+> **中** 这可能有合理的原因，因为法官审的案子类型不一样。但它能告诉法院先去看哪里。
 
-**解释**：
-- "不是因果"：法官不是随机分配的，可能某些法官专门审某类案子。
-- 法律修改：2022-05-09、2023-06-02 生效。2023 年那次删掉了"必须选最不严格的措施"这一要求。
-- "法律真正关心的"：CPL 510.10 规定法官决定的标准是被告会不会回来出庭。
+*解释*：法官不是随机分配的，所以不能说是法官造成的。复查的是：案情相似、结果和预期差得多的那些案子。
 
-### ④ 转问答
+> **EN** So, four main findings.
+>
+> **中** 所以，四个主要发现。
 
-> **EN** Thank you. We are happy to take questions.
+> **EN** One. Bail decisions mostly follow the case. Our AUC is 0.93, on a year the model never saw. That makes sense, because the law ties bail to the charge.
+>
+> **中** 第一，保释决定大部分跟着案情走。在模型没见过的一年上，AUC 是 0.93。这说得通，因为法律把保释和指控挂钩。
+
+*解释*：0.93 = 2024 年只看案情（全特征 0.937）。
+
+> **EN** Two. The borough and the judge only add a little on average. But they matter more in serious cases, where the judge has more choice.
+>
+> **中** 第二，区和法官平均只加一点点，但在严重的案子里更重要，因为那里法官有更多选择。
+
+*解释*："平均只加一点点"：区 +0.004、法官 +0.003；暴力重罪里合计 +0.023。
+
+> **EN** Three. About one in three bail decisions can't be predicted from the file. That part is the judge's own call, or something our data doesn't have. So this tool is for preparing and monitoring. The decision stays with the judge.
+>
+> **中** 第三，大约三分之一的保释决定没法从案卷里预测出来。那部分是法官自己的判断，或者是我们数据里没有的东西。所以这个工具是用来准备和监督的，决定还是由法官来做。
+
+*解释*："三分之一"：漏报率 37%，实际被设保释的 16,344 人中模型漏了 6,047 人。
+
+> **EN** Four. The errors are different by race, because the past decisions were.
+>
+> **中** 第四，误差在不同种族之间不一样，因为过去的决定就是这样。
+
+*解释*：收尾第 12、13 页。
+
+> **EN** We have two limits. First, our model learns from what judges did in the past. That may differ from what they should do. And the borough and judge results show us differences. They don't tell us why.
+>
+> **中** 我们有两个局限。第一，模型学的是法官过去做了什么，这可能和他们应该怎么做不一样。另外，区和法官的结果只告诉我们有差别，没告诉我们为什么。
+
+*解释*："不告诉我们为什么" = 预测上的差异，不是因果。
+
+> **EN** Second, the bail law changed in 2022 and 2023, during our data years.
+>
+> **中** 第二，保释法在 2022 和 2023 年改过，就在我们的数据年份里。
+
+*解释*：修正案 2022-05-09、2023-06-02 生效；2023 年那次删掉了"必须选最不严格措施"的要求。
+
+> **EN** Next, we'd like to try fairness methods inside the model. We also want to look at whether people come back to court. That's what the law really cares about.
+>
+> **中** 下一步，我们想试模型内部的公平方法，也想看看被告有没有按时回来出庭，这才是法律真正关心的。
+
+*解释*："有没有回来出庭" = failure to appear，是 CPL 510.10 规定的判断标准。
+
+> **EN** Thank you. We're happy to take questions.
 >
 > **中** 谢谢大家，欢迎提问。
 

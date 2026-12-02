@@ -14,8 +14,8 @@
 | B · Xinhui | 5–7 | 413 | 3.2 分钟 |
 | C · Yanqi | 8–10 | 405 | 3.1 分钟 |
 | D · Yixuan | 11–12 | 446 | 3.4 分钟 |
-| E · Yiling | 13–14 + Q&A | 459 | 3.5 分钟 |
-| 合计 | | 2120 | 16.3 分钟（留 1.7 分钟余量） |
+| E · Yiling | 13–14 + Q&A | 492 | 3.8 分钟 |
+| 合计 | | 2153 | 16.6 分钟（留 1.4 分钟余量） |
 
 ---
 
@@ -96,17 +96,43 @@ Where does the gap come from? From the flag rate, the true positive rate and the
 
 ## Speaker E · Yiling（第 13–14 + Q&A 页）
 
-### 第 13 分组阈值（199 词）
+### 第 13 分组阈值（204 词）
 
-Thank you. So Yixuan showed that the model flags Black defendants more often, because the decisions it learned from did. Can we correct that? From class, there are three places to act: before, in, and after the model. Before: race is not an input, and the gap does not come from the borough or judge. In the model: reweighting or fairness constraints, which we list as next steps. After the model, which we tried: a separate threshold for each group. Everyone started with the same cut-off, 0.351. On 2023 data we found a higher cut-off for Black defendants, 0.488, and applied it unchanged to 2024. False alarms for Black defendants drop from six percent to 3.8, and recall from 0.67 to 0.56. Both now match the White group. But look at what that means in practice. Out of every thousand Black defendants, about nineteen fewer people are wrongly flagged, and about fifteen more people who did get bail are missed, so their lawyer is not warned. You cannot have both. And setting different cut-offs by race is legally contested in a court. So the court has to decide which error matters more.
+As Yixuan showed, the model flags Black defendants more often, because it learned from past decisions. So how can we close that gap? From class, there are three places to act: before, in, and after the model.
 
-### 第 14 结论 + 局限（260 词）
+Before the model: race is already not an input. And we checked that the gap does not come from the borough or the judge. In the model: reweighting or fairness constraints. That is our next step. After the model is what we tried: a different threshold for each group.
 
-To conclude, back to our two users. Maya, the night before: Mr. Gru's file points to bail, around sixty percent, so tonight she lines up the bail fund and drafts a request for conditions. The court's research office, after the fact: for files that look alike, Queens sets bail about four points more often than the case alone would predict, and the Bronx about two points less. Around half of the judges also differ clearly from what their cases predict, about a third above and a fifth below. That does not mean those judges are wrong; judges are not randomly assigned. It tells the office where to start reviewing. Four findings. Bail decisions mostly follow the case: AUC 0.93 on a year the model never saw, which fits a law that ties bail to the charge. The borough and the judge add little on average, more where the judge has discretion. About one in three bail decisions is not anticipated from the file: judgment, or facts the data does not hold. So this is a preparation and monitoring aid, not a decision tool. And the errors are unequal by race because the decisions were.
+The threshold is the cut-off. Above it, the model says "bail". At the start, everyone uses the same cut-off, 0.351. But the model gives Black defendants higher scores on average, because of the past decisions. So we raised the cut-off for Black defendants to 0.488. Then false alarms drop from 6% to 3.8%. And recall goes to 0.56. Both now match the White group.
 
-Two limits. We predict the historical decision, not a right answer, and the borough and judge effects are predictive, not causal. And the bail law changed in 2022 and 2023, inside our window. Next, we would try in-model fairness methods, and look at bail amounts and at failure to appear, which is what the law actually cares about.
+But this has a cost. Out of every thousand Black defendants, about 19 fewer people are wrongly flagged. But about 15 more people who did get bail are missed, so their lawyer is not warned. And setting different cut-offs by race is legally contested. So the court has to decide which error matters more.
 
-Thank you. We are happy to take questions.
+### 第 14 结论 + 局限（288 词）
+
+To conclude, let's go back to our two users.
+
+First, Maya, the night before the hearing. Mr. Gru's file points to bail, about 60%. So tonight, she calls the bail fund.
+
+Second, the court research office. For similar cases, Queens sets bail about 4 points more than we'd expect. The Bronx is about 2 points less. Judges are similar. About half of them are clearly different from what we'd expect.
+
+There could be good reasons for this. Judges get different kinds of cases. But it shows the office where to look first.
+
+So, four main findings.
+
+One. Bail decisions mostly follow the case. Our AUC is 0.93, on a year the model never saw. That makes sense, because the law ties bail to the charge.
+
+Two. The borough and the judge only add a little on average. But they matter more in serious cases, where the judge has more choice.
+
+Three. About one in three bail decisions can't be predicted from the file. That part is the judge's own call, or something our data doesn't have. So this tool is for preparing and monitoring. The decision stays with the judge.
+
+Four. The errors are different by race, because the past decisions were.
+
+We have two limits. First, our model learns from what judges did in the past. That may differ from what they should do. And the borough and judge results show us differences. They don't tell us why.
+
+Second, the bail law changed in 2022 and 2023, during our data years.
+
+Next, we'd like to try fairness methods inside the model. We also want to look at whether people come back to court. That's what the law really cares about.
+
+Thank you. We're happy to take questions.
 
 ---
 
