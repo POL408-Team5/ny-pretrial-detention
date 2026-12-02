@@ -18,6 +18,7 @@
 
 ## A 数据与特征（Yiling Long、Xinhui Zong）
 
+- 2026-12-02 · Yiling Long · A1-11 逻辑回归 vs XGBoost 分种族误差（2024 测试，各自 2023 冻结阈值，用一次性测试存下的预测计算，未重跑测试）：两模型标记率比 1.44 / 1.46，误报率比均 1.45 · `reports/a110_test_rates_by_race_logit_vs_xgb.csv`
 - 2026-11-30 · Yiling Long · 期末汇报 deck `slides/Group5_Final_Presentation.pptx`（13 页正文 + 6 页附录，生成脚本 `slides/build_final_deck.js`）；回应老师 11/26 意见：A1-08 测试年分层 AUC（`reports/a107_test_auc_within_strata.csv`）、A1-09 合成案例 Mr. R 的 what-if / 按县 / 按法官预测（`reports/a108_case_scenario_*.csv`，非真实单案）、A1-10 `supervision` 泄露核查（字典定义 + 去掉该字段的验证集敏感性 `reports/a109_supervision_dropped_valid.csv`）；按 TPR/FPR/标记率反推分种族实际羁押率 · `slides/`、`reports/a107–a109`、`docs/分工与时间线.md`
 - 2026-11-22 · Yiling Long · 数据分析里程碑 deck `slides/Group5_Prediction_Analysis_Milestone.pptx`（4 页 + 封面）；旧里程碑文件删除 · `slides/`
 - 2026-11-19 · Yiling Long · C-05：按 Week 8 课件口径的分种族差异分析（标记率、TPR、FPR、精确率、分组阈值调整、等化阈值）；`src/fairness.py` 新增 `disparity_rates`、`rate_comparison`、`equalizing_threshold` 及测试 · `reports/c05_*`、`docs/公平性分析_按Week8课件修订_2026-11-19.md`

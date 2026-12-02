@@ -12,10 +12,10 @@
 |---|---|---|---|
 | A · Shuyi | 1–4 | 397 | 3.1 分钟 |
 | B · Xinhui | 5–7 | 467 | 3.6 分钟 |
-| C · Yanqi | 8–10 | 405 | 3.1 分钟 |
-| D · Yixuan | 11–12 | 425 | 3.3 分钟 |
+| C · Yanqi | 8–10 | 418 | 3.2 分钟 |
+| D · Yixuan | 11–12 | 455 | 3.5 分钟 |
 | E · Yiling | 13–14 + Q&A | 499 | 3.8 分钟 |
-| 合计 | | 2193 | 16.9 分钟（留 1.1 分钟余量） |
+| 合计 | | 2236 | 17.2 分钟（留 0.8 分钟余量） |
 
 ---
 
@@ -71,9 +71,9 @@ Thank you. Our pipeline, left to right: data, three nested feature sets, tune, c
 
 Three guards against leakage: preprocessing is refit inside every fold; judge codes come from the fitting years only, later judges are coded as unseen; and 2024 was scored once from a frozen specification. Every score in this deck says which year it comes from.
 
-### 第 9 模型比较 + 增量（148 词）
+### 第 9 模型比较 + 增量（161 词）
 
-Five models and the rule, all with the full feature set. The rule alone reaches an AUC of 0.85 on 2023. Every model beats it. Logistic regression, LASSO, the tree and the random forest all land around 0.92 on 2023. XGBoost is best on the training folds and best on 2023, at 0.935, so we chose it. On the 2024 test it scored 0.937, the same as on 2023: no drop on an unseen year.
+Five models and the rule, all with the full feature set. The rule alone reaches an AUC of 0.85 on 2023. Every model beats it. Logistic regression, LASSO, the tree and the random forest all land around 0.92 on 2023. XGBoost is best on the training folds and best on 2023, at 0.935, so we chose it. On the 2024 test it scored 0.937, the same as on 2023: no drop on an unseen year. Logistic regression is close behind, at 0.925, and it is easier to explain.
 
 What do the borough and the judge add? With the case alone, the 2024 AUC is 0.930. Adding the borough gives 0.934, adding the judge gives 0.937. Those gains are real, the confidence intervals exclude zero, but they are small. The interesting part is where they come from. Within violent felonies, where the judge actually has discretion, the gain is 0.023, three times larger. The courtroom matters most where the judge really decides.
 
@@ -91,11 +91,11 @@ Thank you. Back to Mr. Gru. The grey bars are the charge-only rule: it gives eve
 
 Now keep the file and change the courtroom, with the full model. Queens, with a judge the model has not seen: sixty-three percent. Manhattan sixty-two, Brooklyn fifty-seven, the Bronx sixty. The borough moves the odds by a few points. But across the judges within Queens, the same file ranges from thirty-five to ninety percent. Staten Island has only five judges, so ignore that row. You may ask how this squares with the judge adding only 0.003 to the AUC. On average the judge effect is small because most cases are misdemeanors, where judges agree. In felony cases like this one, it is large. For Maya: prepare. For oversight: that spread is what to review.
 
-### 第 12 分种族误差 + 差距来源（217 词）
+### 第 12 分种族误差 + 差距来源（247 词）
 
 Race is not an input to the model, but we audit the errors by race, following the disparity analysis from class: define the groups, compute each group's rates, compare, find the source, consider an adjustment. This is the 2024 test at one common threshold. The flag rate is how often the model says bail: fourteen percent for Black defendants, ten for White. The false alarm rate, released by the judge but flagged by the model, is six percent for Black defendants and four point two for White. The miss rate goes the other way: forty-three percent of White bail cases missed, versus thirty-three of Black. Precision is equal. So: more false alarms for Black defendants, more misses for White.
 
-Where does the gap come from? In 2024 the judges set bail for 13.2 percent of Black defendants and 10.7 percent of White: 1.24 times as often. The model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. Yiling will show what can be done about it.
+Where does the gap come from? In 2024 the judges set bail for 13.2 percent of Black defendants and 10.7 percent of White: 1.24 times as often. The model flags Black defendants 1.44 times as often. So the model widens the gap it learned from. It is not coming from the borough or judge inputs: the case-only model shows the same pattern. And when base rates differ, equal precision and equal false alarm rates cannot both hold. The model's errors are unequal because the decisions it learned from were. We also checked the simpler logistic model: it shows the same gap, flagging Black defendants 1.46 times as often. So the gap comes from the data, whichever model we use. Yiling will show what can be done about it.
 
 ## Speaker E · Yiling（第 13–14 + Q&A 页）
 
@@ -160,6 +160,8 @@ Thank you. We're happy to take questions.
 > "Logistic regression is easier to explain and only 0.012 behind on 2024. We fixed the rule before looking: best 2023 AUC wins. We kept logistic as a check, and the main findings hold in both. For real court use, the simpler model would be a fair choice."
 
 **前科字段的时点问题（Yiling 答）**：六个前科/待决计数，数据字典没写清是截至哪天统计的。去掉它们，AUC 从 0.935 降到 0.900，但模型之间的排名不变，结论不受影响。
+
+**换成简单模型，种族差距还在吗？（Yixuan 答）** 在。逻辑回归用它自己 2023 年定的阈值 0.343，黑人标记率 13.9%、白人 9.5%，比值 1.46；误报率 0.061 vs 0.042，比值 1.45，和 XGBoost 几乎一样。说明差距来自数据里的历史决定，和选哪个模型无关。这是用 2024 年那次一次性测试存下的预测算的，没有重新跑测试。
 
 ## 排练清单（12/1）
 
