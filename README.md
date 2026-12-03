@@ -1,5 +1,7 @@
 # Arraignment Bail and Remand Decisions in New York City
 
+**Group 5** · Shuyi Niu, Xinhui Zong, Yanqi Wu, Yixuan Wen, Yiling Long
+
 SE_POL 408 (Applied Data Science and Application in Social Policy), Northwestern University, Fall 2026 — Final Project
 
 ## Question
@@ -48,8 +50,8 @@ Frozen specification: `reports/bd07_frozen_spec.json`; run log: `reports/bd07_te
 | Item | Where |
 |---|---|
 | Code and notebooks | `src/`, `notebooks/01–10`, `tests/`, `scripts/run_all.sh` |
-| Final slides | `slides/Group5_Final_Presentation.pptx` (PDF: `slides/Group5_Final_Presentation.pdf`) |
-| Group AI Use Statement | `AI_Use_Statement.md` |
+| Final slides | `slides/Group5_NYCBail_FinalSlides.pdf` (PowerPoint: `slides/Group5_NYCBail_FinalSlides.pptx`) |
+| Group AI Use Statement | `Group5_NYCBail_AIUseStatement.pdf` (one page); full log in `AI_Use_Statement.md` |
 | Data notes and sample flow | `data/README.md`, `reports/sample_flow.csv` |
 
 ## Repository structure
@@ -71,12 +73,37 @@ ny-pretrial-detention/
 └── AI_Use_Statement.md
 ```
 
-## Reproducing
+## Packages
 
-1. `pip install -r requirements.txt` (Python 3.11)
-2. The raw files are included as `data/raw/NYS for Web <year>.csv.gz` (public data, release listed in `data/README.md`).
-3. `bash scripts/run_all.sh` — builds `data/processed/analytic.parquet` and `reports/sample_flow.csv`, runs the tests, and re-executes every notebook in numeric order. (Data only: `python -m src.build_dataset`.)
-4. Optional sensitivity check (A1-06, about 15 minutes): `python -m src.build_dataset --sensitivity` then `python -m src.sensitivity`; results in `reports/a106_sensitivity_report.md`.
+Python 3.11. Install with `pip install -r requirements.txt`: pandas, numpy, pyarrow, openpyxl, scikit-learn, xgboost, statsmodels, shap, matplotlib, seaborn, jupyterlab, ipykernel, pytest.
+
+## Getting the data
+
+The data are public and de-identified, so no access request is needed, and the repository contains no API keys, passwords or restricted data.
+
+- The raw files we used are already in the repository: `data/raw/NYS for Web <year>.csv.gz` (2021–2024; downloaded 2026-11-06 and 11-07; checksums in `data/README.md`).
+- To download them again: https://www.nycourts.gov/division-technology-court-research/pretrial-release-data (one CSV per arraignment year). The court system refreshes the files every six months and updates earlier cases, so a new download may differ slightly from ours.
+
+## Order to run
+
+Run from the repository root. `bash scripts/run_all.sh` does steps 1–4 in order. To run by hand:
+
+| Step | What | Output |
+|---|---|---|
+| 1 | `python -m src.build_dataset` | `data/processed/analytic.parquet`, `reports/sample_flow.csv` |
+| 2 | `python -m pytest -q tests/` | unit tests |
+| 3 | `notebooks/01_build_sample.ipynb` | sample rules and checks |
+|   | `notebooks/02_features.ipynb` | features, Table 1, missing data |
+|   | `notebooks/03_court_judge.ipynb` | borough and judge EDA (training years) |
+|   | `notebooks/04_eda.ipynb` | EDA report (training years) |
+|   | `notebooks/05_models_baseline.ipynb` | logistic, LASSO, tree; rule baseline |
+|   | `notebooks/06_models_ensemble.ipynb` | random forest, XGBoost |
+|   | `notebooks/07_compare_test.ipynb` | model comparison on 2023 |
+|   | `notebooks/08_fairness.ipynb` | thresholds, error rates by group, residuals on 2023 |
+| 4 | `notebooks/09_shap.ipynb` | importance and SHAP on 2024 |
+|   | `notebooks/10_test_fairness.ipynb` | error rates by race and residuals on 2024 |
+
+The one-time 2024 test (`python -m src.final_test --run --confirm-freeze`) ran on 2026-11-15, and the code refuses a second run while `reports/bd07_test_run_log.json` exists. Notebooks 09–10 read its saved outputs (`data/processed/predictions_test.parquet`, `models/final/`), which are not in the repository because of their size. In a fresh clone, rebuild them by moving the run log aside and running the frozen specification again: `mv reports/bd07_test_run_log.json /tmp/ && python -m src.final_test --run --confirm-freeze`. This refits the frozen models (fixed random seeds) and rewrites the `reports/bd07_test_*` tables; `git diff reports/` shows any difference from our run. Notebooks 05–06 retrain every model and take the longest. `notebooks/00_quick_profile*.py` are early profiling scripts and are not needed.
 
 ## Team
 
