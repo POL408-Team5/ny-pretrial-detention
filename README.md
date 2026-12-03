@@ -25,9 +25,32 @@ The files are refreshed every six months and earlier cases are updated, so resul
 | Models | Logistic, LASSO logistic, decision tree, random forest, XGBoost; charge-only rule baseline |
 | Split | Train 2021–2022 (cross-validated tuning) · validate 2023 (model selection) · test 2024 (run once) |
 | Evaluation | ROC-AUC, average precision, Brier score, calibration; bootstrap intervals on the test year |
-| Interpretation | SHAP; calibration and error rates by race; court/judge residuals (anonymised) |
+| Interpretation | Permutation importance and SHAP; calibration; error rates by race and a group-threshold what-if; borough/judge residuals against the case-only model (anonymised) |
 
 Full plan (team working document, Chinese): [`docs/项目方案_v2.md`](docs/项目方案_v2.md).
+
+## Results (2024 test, scored once on 2026-11-15)
+
+| | AUC [95% CI] | AP | Brier |
+|---|---|---|---|
+| XGBoost, case + borough + judge (chosen on 2023) | 0.937 [0.935, 0.938] | 0.689 | 0.061 |
+| Logistic regression, same inputs (comparison) | 0.925 | 0.657 | 0.064 |
+
+- Case only 0.930; adding the borough +0.004, adding the judge +0.003. Within violent felonies the gain is +0.023.
+- At the frozen threshold (0.351), 37% of bail/remand decisions are missed.
+- Error rates by race: Black defendants are flagged 1.44 times as often as White defendants (judges' own bail rate: 1.24 times), with a false alarm rate of 6.0% vs 4.2% and equal precision. Logistic regression shows the same gap (1.46 times). A separate threshold for Black defendants (0.488, found on 2023) equalises the error rates but misses more bail cases; it is reported as a trade-off, not a recommendation.
+- Borough and judge differences are measured against the case-only model and are predictive, not causal.
+
+Frozen specification: `reports/bd07_frozen_spec.json`; run log: `reports/bd07_test_run_log.json`; freeze record: `docs/冻结记录_2026-11-16.md`.
+
+## Final deliverables (due 12/4)
+
+| Item | Where |
+|---|---|
+| Code and notebooks | `src/`, `notebooks/01–10`, `tests/`, `scripts/run_all.sh` |
+| Final slides | `slides/Group5_Final_Presentation.pptx` (PDF: `slides/Group5_Final_Presentation.pdf`) |
+| Group AI Use Statement | `AI_Use_Statement.md` |
+| Data notes and sample flow | `data/README.md`, `reports/sample_flow.csv` |
 
 ## Repository structure
 
@@ -71,3 +94,7 @@ ny-pretrial-detention/
 - 2026-11-08: baseline modeling framework and smoke test (validation AUC 0.92), county/judge EDA, proxy-variable draft merged; `scripts/run_all.sh` reproduces everything.
 - 2026-11-09: training-year EDA report merged (`reports/e01_eda_report.md`); exploratory phase complete.
 - 2026-11-13: baseline models merged (validation AUC 0.920–0.924); sample-rule sensitivity checks; legal background and literature verified (`docs/背景与文献核实.md`).
+- 2026-11-15: random forest and XGBoost merged; five-model comparison on 2023; specification frozen and committed, then the 2024 test run once.
+- 2026-11-19: disparity analysis by race in the Week 8 form, with the group-threshold what-if.
+- 2026-11-30 – 12-02: follow-ups to the instructor's feedback (within-strata AUC, composite case scenario, supervision leakage check, logistic regression rates by race); final presentation 12/2–3.
+- 2026-12-04: final submission (code, slides, repository, AI Use Statement).
