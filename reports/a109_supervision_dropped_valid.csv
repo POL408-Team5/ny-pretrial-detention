@@ -1,4 +1,4 @@
-model,base_set,d14_fields,n_features,roc_auc,avg_precision,brier,n,base_rate,best_params
+model,base_set,supervision,n_features,roc_auc,avg_precision,brier,n,base_rate,best_params
 logit,CASE_COURT_JUDGE,kept,20,0.9236369761698093,0.6770129582030847,0.06578785013697153,120457,0.1281785201358161,{'clf__C': 1}
 logit,CASE_COURT_JUDGE,dropped,19,0.9228357001513843,0.6739938913853576,0.06607928865441604,120457,0.1281785201358161,{'clf__C': 1}
 xgb,CASE_COURT_JUDGE,kept,20,0.9345795290927731,0.7031388307768299,0.06306115835647344,120457,0.1281785201358161,"{'clf__learning_rate': 0.05, 'clf__max_depth': 7, 'clf__subsample': 0.8}"

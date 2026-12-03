@@ -49,7 +49,7 @@ Frozen specification: `reports/bd07_frozen_spec.json`; run log: `reports/bd07_te
 
 | Item | Where |
 |---|---|
-| Code and notebooks | `src/`, `notebooks/01–10`, `tests/`, `scripts/run_all.sh` |
+| Code and notebooks | `src/`, `notebooks/01–11`, `tests/`, `scripts/run_all.sh` |
 | Final slides | `slides/Group5_NYCBail_FinalSlides.pdf` (PowerPoint: `slides/Group5_NYCBail_FinalSlides.pptx`) |
 | Group AI Use Statement | `Group5_NYCBail_AIUseStatement.pdf` (one page); full log in `AI_Use_Statement.md` |
 | Data notes and sample flow | `data/README.md`, `reports/sample_flow.csv` |
@@ -86,7 +86,7 @@ The data are public and de-identified, so no access request is needed, and the r
 
 ## Order to run
 
-Run from the repository root. `bash scripts/run_all.sh` does steps 1–4 in order. To run by hand:
+Run from the repository root. `bash scripts/run_all.sh` does steps 1–4 in order (notebook 11 included). To run by hand:
 
 | Step | What | Output |
 |---|---|---|
@@ -102,8 +102,10 @@ Run from the repository root. `bash scripts/run_all.sh` does steps 1–4 in orde
 |   | `notebooks/08_fairness.ipynb` | thresholds, error rates by group, residuals on 2023 |
 | 4 | `notebooks/09_shap.ipynb` | importance and SHAP on 2024 |
 |   | `notebooks/10_test_fairness.ipynb` | error rates by race and residuals on 2024 |
+|   | `notebooks/11_followups.ipynb` | follow-ups after the test: AUC within charge strata, composite case (Mr. Gru), logistic vs XGBoost by race |
+| 5 (optional, slow) | `python -m src.followups --a109` | `supervision` dropped, refit on 2021–22 and scored on 2023 (appendix A3) |
 
-The one-time 2024 test (`python -m src.final_test --run --confirm-freeze`) ran on 2026-11-15, and the code refuses a second run while `reports/bd07_test_run_log.json` exists. Notebooks 09–10 read its saved outputs (`data/processed/predictions_test.parquet`, `models/final/`), which are not in the repository because of their size. In a fresh clone, rebuild them by moving the run log aside and running the frozen specification again: `mv reports/bd07_test_run_log.json /tmp/ && python -m src.final_test --run --confirm-freeze`. This refits the frozen models (fixed random seeds) and rewrites the `reports/bd07_test_*` tables; `git diff reports/` shows any difference from our run. Notebooks 05–06 retrain every model and take the longest. `notebooks/00_quick_profile*.py` are early profiling scripts and are not needed.
+The one-time 2024 test (`python -m src.final_test --run --confirm-freeze`) ran on 2026-11-15, and the code refuses a second run while `reports/bd07_test_run_log.json` exists. Notebooks 09–11 read its saved outputs (`data/processed/predictions_test.parquet`, `models/final/`), which are not in the repository because of their size. In a fresh clone, rebuild them by moving the run log aside and running the frozen specification again: `mv reports/bd07_test_run_log.json /tmp/ && python -m src.final_test --run --confirm-freeze`. This refits the frozen models (fixed random seeds) and rewrites the `reports/bd07_test_*` tables; `git diff reports/` shows any difference from our run. Notebooks 05–06 retrain every model and take the longest. `notebooks/00_quick_profile*.py` are early profiling scripts and are not needed.
 
 ## Team
 
