@@ -6,7 +6,7 @@ models; A1-10 refits on the development years only (train 2021-22, score 2023).
 
     A1-08  a107_test_auc_within_strata.csv          test AUC within charge strata (slide 10)
     A1-09  a108_case_scenario_*.csv                 composite case "Mr. Gru": what-if, by borough,
-                                                    by judge (slides 3 and 11)
+                                                    by judge, matching real cases (slides 3 and 11)
     A1-10  a109_supervision_dropped_valid.csv       `supervision` dropped, validation year (appendix A3)
     A1-11  a110_test_rates_by_race_logit_vs_xgb.csv error rates by race, logistic vs XGBoost (slide 12)
 
@@ -146,7 +146,19 @@ def case_scenario() -> dict[str, pd.DataFrame]:
                                                judge_max="max")
     by_county = by_county.join(spread, on="county")
 
-    tables = {"variants": variants, "by_county": by_county, "by_judge": by_judge}
+    # Descriptive only: real 2024 cases with the same charge, no record, no pending case, not on
+    # probation or parole, custody arrest (any borough and age). Computed after the test.
+    counts = ["prior_vfo_cnt", "prior_nonvfo_cnt", "prior_misd_cnt", "pend_vfo", "pend_nonvfo", "pend_misd"]
+    match = (test["top_charge_weight_at_arraign"].eq(COMPOSITE["top_charge_weight_at_arraign"])
+             & test["top_charge_at_arraign_violent_felony_ind"].eq("Y")
+             & test["arraign_charge_category"].eq(COMPOSITE["arraign_charge_category"])
+             & test[counts].fillna(-1).eq(0).all(axis=1)
+             & test["supervision"].eq(0) & test["arrest_type"].eq("Custody"))
+    matching = pd.DataFrame({"description": ["2024 cases matching the composite (any borough, any age)"],
+                             "n": [int(match.sum())],
+                             "bail_or_remand_rate": [float(test.loc[match, config.TARGET_Q1].mean())]})
+
+    tables = {"variants": variants, "by_county": by_county, "by_judge": by_judge, "matching": matching}
     for name, table in tables.items():
         table.to_csv(config.REPORTS / f"a108_case_scenario_{name}.csv", index=False)
     return tables
